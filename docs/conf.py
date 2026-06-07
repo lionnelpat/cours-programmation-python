@@ -78,32 +78,74 @@ html_meta = {
 }
 
 # -- Export PDF ---------------------------------------------------------------
-latex_engine = "pdflatex"
+# xelatex est requis : pdflatex ne peut pas gérer Unicode > U+00FF (emojis, etc.)
+latex_engine = "xelatex"
 
 latex_elements = {
     "papersize": "a4paper",
     "pointsize": "11pt",
+    # fontspec remplace inputenc/fontenc/lmodern pour xelatex
+    "fontpkg": r"""
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont[Scale=0.88]{DejaVu Sans Mono}
+""",
+    # Désactiver les packages pdflatex-only
+    "inputenc": "",
+    "utf8extra": "",
     "preamble": r"""
 \setcounter{tocdepth}{3}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{newunicodechar}
+
 \definecolor{cesagvert}{HTML}{1A7A2A}
 \definecolor{cesagorange}{HTML}{E8420A}
-\usepackage{titlesec}
-\titleformat{\chapter}[block]
-  {\normalfont\LARGE\bfseries\color{cesagvert}}{\thechapter.}{1em}{}
-\titleformat{\section}[block]
-  {\normalfont\Large\bfseries\color{cesagvert}}{\thesection}{1em}{}
-\titleformat{\subsection}[block]
-  {\normalfont\large\bfseries\color{cesagvert!80!black}}{\thesubsection}{1em}{}
-\usepackage[colorlinks=true,linkcolor=cesagvert,urlcolor=cesagvert,citecolor=cesagvert]{hyperref}
+
+% ── Substitutions emoji → texte pour le PDF ──────────────────────────────────
+% Emojis (hors BMP, absents de DejaVu)
+\newunicodechar{✅}{\textcolor{cesagvert}{\textbf{[OK]}}}
+\newunicodechar{❌}{\textcolor{red}{\textbf{[X]}}}
+\newunicodechar{⚠}{\textcolor{cesagorange}{\textbf{[!]}}}
+\newunicodechar{💡}{\textsf{[i]}}
+\newunicodechar{🔁}{\textsf{[>>]}}
+\newunicodechar{🖥}{\textsf{[Ecran]}}
+\newunicodechar{💻}{\textsf{[PC]}}
+\newunicodechar{📖}{\textsf{[Cours]}}
+\newunicodechar{🐍}{\textsf{[Py]}}
+\newunicodechar{🔷}{\textsf{[P2]}}
+\newunicodechar{📋}{\textsf{[Plan]}}
+\newunicodechar{🚀}{\textsf{[Go]}}
+\newunicodechar{🎲}{\textsf{[Jeu]}}
+\newunicodechar{📈}{\textsf{[\textasciicircum{}]}}
+\newunicodechar{📉}{\textsf{[v]}}
+\newunicodechar{🎉}{\textsf{[OK!]}}
+\newunicodechar{📱}{\textsf{[Mobile]}}
+\newunicodechar{📧}{\textsf{[Email]}}
+\newunicodechar{📍}{\textsf{[Loc.]}}
+\newunicodechar{📁}{\textsf{[Dir]}}
+\newunicodechar{🔍}{\textsf{[?]}}
+\newunicodechar{🔧}{\textsf{[Config]}}
+\newunicodechar{🌟}{\textsf{[*]}}
+\newunicodechar{📦}{\textsf{[Pkg]}}
+% Symboles mathématiques et typographiques
+\newunicodechar{★}{$\bigstar$}
+\newunicodechar{☐}{$\square$}
+
+\usepackage[colorlinks=true,
+            linkcolor=cesagvert,
+            urlcolor=cesagvert,
+            citecolor=cesagvert]{hyperref}
 \setlength{\parskip}{0.5em}
 \setlength{\parindent}{0pt}
 """,
+    "sphinxsetup": r"""
+        TitleColor={named}{cesagvert},
+        verbatimwithframe=false,
+        verbatimhintsturnover=false,
+    """,
     "maketitle": r"""
 \begin{titlepage}
 \centering
@@ -125,7 +167,6 @@ Licence 1 MIAGE --- Dakar, Sénégal\par}
 \end{titlepage}
 """,
     "extraclassoptions": "openany",
-    "sphinxsetup": "verbatimwithframe=false",
 }
 
 latex_documents = [
