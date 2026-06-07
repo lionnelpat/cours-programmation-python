@@ -1,0 +1,782 @@
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="1.11. 1.6 Fonctions" href="06-fonctions.html"><link rel="prev" title="1.9. 1.4 Structures conditionnelles" href="04-conditions.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>1.10. 1.5 Boucles et itérations - Cours Python — CESAG L1 MIAGE</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e75ff66a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #1A7A2A;
+  --color-brand-content: #1A7A2A;
+  --color-sidebar-background: #f4f9f4;
+  --color-sidebar-background-border: #c8dfc8;
+  --color-sidebar-caption-text: #1A7A2A;
+  --color-sidebar-link-text: #2c2c2c;
+  --color-sidebar-link-text--top-level: #111111;
+  --color-sidebar-item-background--hover: #dceede;
+  --color-sidebar-item-background--current: #E8420A;
+  --color-sidebar-item-expander-background: transparent;
+  --color-sidebar-item-expander-background--hover: #dceede;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7faf7;
+  --color-background-border: #dde8dd;
+  --color-foreground-primary: #1c1c1c;
+  --color-foreground-secondary: #444444;
+  --color-foreground-muted: #666666;
+  --color-code-background: #f4f8f4;
+  --color-code-foreground: #1c2e1c;
+  --color-link: #1A7A2A;
+  --color-link--hover: #E8420A;
+  --color-link-underline: transparent;
+  --color-link-underline--hover: #E8420A;
+  --color-highlighted-background: #fff5ef;
+  --color-highlighted-text: #2e1a10;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Cours Python — CESAG L1 MIAGE</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Cours Python — CESAG L1 MIAGE</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">📋 Plan du cours</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plan-du-cours.html">Plan détaillé du cours</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🐍 Partie 1 — Les bases de Python</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">1. Partie 1 — Les bases de Python</a><input aria-label="Toggle navigation of 1. Partie 1 — Les bases de Python" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html">1.1. 1.1 Environnement de travail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html#bienvenue-au-cesag-python">1.2. =================================
+Bienvenue au CESAG — Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">1.3. Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html">1.4. 1.2 Variables et types de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#bulletin-de-notes-cesag">1.5. ========================================
+BULLETIN DE NOTES — CESAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#moyenne-14-40-20-72-0-note-max-18-00-note-min-11-50">1.6. Moyenne   :  14.40 / 20  (72.0%)
+Note max  :  18.00
+Note min  :  11.50</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#mention-bien">1.7. Mention   : Bien</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-structures-donnees.html">1.8. 1.3 Structures de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-conditions.html">1.9. 1.4 Structures conditionnelles</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">1.10. 1.5 Boucles et itérations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-fonctions.html">1.11. 1.6 Fonctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-erreurs.html">1.12. 1.7 Gestion des erreurs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-modules.html">1.13. 1.8 Modules et bibliothèque standard</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔷 Partie 2 — Programmation Orientée Objet</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../partie2-poo/index.html">1. Partie 2 — Programmation Orientée Objet</a><input aria-label="Toggle navigation of 1. Partie 2 — Programmation Orientée Objet" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/09-env-virtuels.html">1.1. 2.1 Environnements virtuels et pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/10-classes.html">1.2. 2.2 Classes et objets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/11-heritage.html">1.3. 2.3 Héritage et polymorphisme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/12-bibliotheques.html">1.4. 2.4 Bibliothèques tierces — pandas</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/partie1-bases/05-boucles.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="boucles-et-iterations">
+<h1><span class="section-number">1.10. </span>1.5 Boucles et itérations<a class="headerlink" href="#boucles-et-iterations" title="Lien vers cette rubrique">¶</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">Objectifs de cette leçon</p>
+<p>À la fin de cette leçon, tu sauras :</p>
+<ul class="simple">
+<li><p>Répéter des instructions avec <code class="docutils literal notranslate"><span class="pre">for</span></code> et <code class="docutils literal notranslate"><span class="pre">while</span></code></p></li>
+<li><p>Utiliser <code class="docutils literal notranslate"><span class="pre">range()</span></code> pour générer des séquences de nombres</p></li>
+<li><p>Contrôler les boucles avec <code class="docutils literal notranslate"><span class="pre">break</span></code> et <code class="docutils literal notranslate"><span class="pre">continue</span></code></p></li>
+<li><p>Écrire des boucles imbriquées</p></li>
+<li><p>Créer des listes concises avec les list comprehensions</p></li>
+</ul>
+</div>
+<hr class="docutils" />
+<section id="la-boucle-for-iteration-sur-une-sequence">
+<h2><span class="section-number">1.10.1. </span>1.5.1 La boucle <code class="docutils literal notranslate"><span class="pre">for</span></code> — itération sur une séquence<a class="headerlink" href="#la-boucle-for-iteration-sur-une-sequence" title="Lien vers cette rubrique">¶</a></h2>
+<p>La boucle <code class="docutils literal notranslate"><span class="pre">for</span></code> parcourt <strong>chaque élément</strong> d’une séquence (liste, chaîne, tuple, dictionnaire…).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Parcourir une liste</span>
+<span class="n">etudiants</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Omar&quot;</span><span class="p">,</span> <span class="s2">&quot;Aïssatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Ibrahima&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">etudiant</span> <span class="ow">in</span> <span class="n">etudiants</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bonjour, </span><span class="si">{</span><span class="n">etudiant</span><span class="si">}</span><span class="s2"> !&quot;</span><span class="p">)</span>
+
+<span class="c1"># Parcourir une chaîne de caractères</span>
+<span class="n">mot</span> <span class="o">=</span> <span class="s2">&quot;Python&quot;</span>
+<span class="k">for</span> <span class="n">lettre</span> <span class="ow">in</span> <span class="n">mot</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">lettre</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>   <span class="c1"># P y t h o n</span>
+<span class="nb">print</span><span class="p">()</span>  <span class="c1"># saut de ligne</span>
+
+<span class="c1"># Parcourir un dictionnaire</span>
+<span class="n">etudiant</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;age&quot;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">&quot;filiere&quot;</span><span class="p">:</span> <span class="s2">&quot;MIAGE&quot;</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">cle</span> <span class="ow">in</span> <span class="n">etudiant</span><span class="p">:</span>               <span class="c1"># parcourt les clés</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cle</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">cle</span><span class="p">,</span> <span class="n">valeur</span> <span class="ow">in</span> <span class="n">etudiant</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>  <span class="c1"># parcourt les paires</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">cle</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">valeur</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="enumerate-avoir-l-index-et-la-valeur">
+<h3><span class="section-number">1.10.1.1. </span><code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> — avoir l’index ET la valeur<a class="headerlink" href="#enumerate-avoir-l-index-et-la-valeur" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">11.0</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">note</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">notes</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Note </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s2">/20&quot;</span><span class="p">)</span>
+<span class="c1"># Note 1 : 14.5/20</span>
+<span class="c1"># Note 2 : 16.0/20</span>
+<span class="c1"># ...</span>
+
+<span class="c1"># enumerate peut commencer à un index différent</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">note</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">notes</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Note </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s2">/20&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="zip-parcourir-deux-listes-en-parallele">
+<h3><span class="section-number">1.10.1.2. </span><code class="docutils literal notranslate"><span class="pre">zip()</span></code> — parcourir deux listes en parallèle<a class="headerlink" href="#zip-parcourir-deux-listes-en-parallele" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">etudiants</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Omar&quot;</span><span class="p">]</span>
+<span class="n">moyennes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">15.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">etudiant</span><span class="p">,</span> <span class="n">moyenne</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">etudiants</span><span class="p">,</span> <span class="n">moyennes</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">etudiant</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">moyenne</span><span class="si">}</span><span class="s2">/20&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="la-fonction-range">
+<h2><span class="section-number">1.10.2. </span>1.5.2 La fonction <code class="docutils literal notranslate"><span class="pre">range()</span></code><a class="headerlink" href="#la-fonction-range" title="Lien vers cette rubrique">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">range()</span></code> génère une séquence de nombres entiers — très utilisée avec <code class="docutils literal notranslate"><span class="pre">for</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># range(fin)  → de 0 à fin-1</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>   <span class="c1"># 0 1 2 3 4</span>
+
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># range(début, fin)  → de début à fin-1</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>   <span class="c1"># 1 2 3 4 5</span>
+
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># range(début, fin, pas)  → de début à fin-1 avec un pas</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>   <span class="c1"># 0 5 10 15</span>
+
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># Compter à rebours</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">)</span>   <span class="c1"># 10 9 8 7 6 5 4 3 2 1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Décollage ! 🚀&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="application-table-de-multiplication">
+<h3><span class="section-number">1.10.2.1. </span>Application : table de multiplication<a class="headerlink" href="#application-table-de-multiplication" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Table de multiplication de quel nombre ? &quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Table de </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> ---&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> × </span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="la-boucle-while">
+<h2><span class="section-number">1.10.3. </span>1.5.3 La boucle <code class="docutils literal notranslate"><span class="pre">while</span></code><a class="headerlink" href="#la-boucle-while" title="Lien vers cette rubrique">¶</a></h2>
+<p>La boucle <code class="docutils literal notranslate"><span class="pre">while</span></code> répète un bloc <strong>tant qu’une condition est vraie</strong>. Utilise-la quand tu ne sais pas à l’avance combien d’itérations tu auras besoin.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compter jusqu&#39;à 5</span>
+<span class="n">compteur</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">compteur</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Compteur : </span><span class="si">{</span><span class="n">compteur</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">compteur</span> <span class="o">+=</span> <span class="mi">1</span>   <span class="c1"># INDISPENSABLE — sinon boucle infinie !</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Boucle terminée&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="saisie-avec-validation">
+<h3><span class="section-number">1.10.3.1. </span>Saisie avec validation<a class="headerlink" href="#saisie-avec-validation" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Répéter la saisie jusqu&#39;à obtenir une valeur valide</span>
+<span class="n">note</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>   <span class="c1"># valeur initiale invalide pour entrer dans la boucle</span>
+
+<span class="k">while</span> <span class="n">note</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">note</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
+    <span class="n">note</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Entrez une note (0 à 20) : &quot;</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">note</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">note</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;❌ Note invalide. Recommencez.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Note validée : </span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s2">/20&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="menu-interactif">
+<h3><span class="section-number">1.10.3.2. </span>Menu interactif<a class="headerlink" href="#menu-interactif" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">continuer</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">while</span> <span class="n">continuer</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Menu CESAG ===&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1. Afficher les étudiants&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2. Ajouter un étudiant&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3. Calculer la moyenne&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;0. Quitter&quot;</span><span class="p">)</span>
+    
+    <span class="n">choix</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Votre choix : &quot;</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;→ Liste des étudiants...&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;2&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;→ Ajout d&#39;étudiant...&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;3&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;→ Calcul de la moyenne...&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">choix</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span><span class="p">:</span>
+        <span class="n">continuer</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Au revoir !&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Choix invalide. Réessayez.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">⚠️ Boucle infinie</p>
+<p>Si la condition du <code class="docutils literal notranslate"><span class="pre">while</span></code> reste toujours vraie, la boucle ne s’arrête jamais.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ❌ Boucle infinie — ne jamais faire ça sans break !</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Je tourne indéfiniment...&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Pour arrêter une boucle infinie : <strong>Ctrl+C</strong> dans le terminal.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+---
+
+## 1.5.4 `break` et `continue`
+
+### `break` — sortir immédiatement de la boucle
+
+```python
+# Chercher un étudiant dans une liste
+etudiants = [&quot;Amadou&quot;, &quot;Fatou&quot;, &quot;Omar&quot;, &quot;Aïssatou&quot;, &quot;Ibrahima&quot;]
+recherche = &quot;Omar&quot;
+
+for etudiant in etudiants:
+    print(f&quot;Vérification : {etudiant}&quot;)
+    if etudiant == recherche:
+        print(f&quot;✅ Trouvé : {etudiant}&quot;)
+        break   # Inutile de continuer la recherche
+else:
+    print(&quot;❌ Étudiant non trouvé&quot;)   # exécuté si pas de break
+</pre></div>
+</div>
+</section>
+<section id="continue-sauter-l-iteration-courante">
+<h3><span class="section-number">1.10.3.3. </span><code class="docutils literal notranslate"><span class="pre">continue</span></code> — sauter l’itération courante<a class="headerlink" href="#continue-sauter-l-iteration-courante" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Afficher uniquement les notes ≥ 10</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Notes de passage :&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">note</span> <span class="ow">in</span> <span class="n">notes</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">note</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">continue</span>    <span class="c1"># Sauter cette note et passer à la suivante</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  → </span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s2">/20 ✅&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="combinaison-break-while-true">
+<h3><span class="section-number">1.10.3.4. </span>Combinaison break + while True<a class="headerlink" href="#combinaison-break-while-true" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pattern courant : boucle infinie + break pour sortir</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">valeur</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Entrez &#39;fin&#39; pour arrêter, ou un nombre : &quot;</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">valeur</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;fin&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Arrêt du programme&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+    
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">nombre</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">valeur</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Le carré de </span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s2"> est </span><span class="si">{</span><span class="n">nombre</span><span class="o">**</span><span class="mi">2</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ce n&#39;est pas un nombre, réessayez.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="else-sur-une-boucle">
+<h2><span class="section-number">1.10.4. </span>1.5.5 <code class="docutils literal notranslate"><span class="pre">else</span></code> sur une boucle<a class="headerlink" href="#else-sur-une-boucle" title="Lien vers cette rubrique">¶</a></h2>
+<p>En Python, une boucle peut avoir un bloc <code class="docutils literal notranslate"><span class="pre">else</span></code> qui s’exécute <strong>si la boucle s’est terminée normalement</strong> (sans <code class="docutils literal notranslate"><span class="pre">break</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Vérifier si un nombre est premier</span>
+<span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Entrez un nombre : &quot;</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> n&#39;est pas premier (divisible par </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+        <span class="k">break</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> est un nombre premier ✅&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="boucles-imbriquees">
+<h2><span class="section-number">1.10.5. </span>1.5.6 Boucles imbriquées<a class="headerlink" href="#boucles-imbriquees" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Table de multiplication complète</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  │&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; </span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">──┼&quot;</span> <span class="o">+</span> <span class="s2">&quot;───&quot;</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">│&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; </span><span class="si">{</span><span class="n">i</span><span class="o">*</span><span class="n">j</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span>   <span class="c1"># saut de ligne en fin de ligne</span>
+
+<span class="c1"># Motif en étoiles</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;★ &quot;</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Résultat du motif :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>★ 
+★ ★ 
+★ ★ ★ 
+★ ★ ★ ★ 
+★ ★ ★ ★ ★ 
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="les-comprehensions-de-liste-list-comprehensions">
+<h2><span class="section-number">1.10.6. </span>1.5.7 Les compréhensions de liste (list comprehensions)<a class="headerlink" href="#les-comprehensions-de-liste-list-comprehensions" title="Lien vers cette rubrique">¶</a></h2>
+<p>Une façon élégante et concise de créer des listes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Syntaxe : [expression for element in iterable if condition]</span>
+
+<span class="c1"># Carrés de 1 à 10</span>
+<span class="n">carres</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">carres</span><span class="p">)</span>  <span class="c1"># [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</span>
+
+<span class="c1"># Notes en dessus de la moyenne</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">]</span>
+<span class="n">notes_passage</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">notes</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes_passage</span><span class="p">)</span>  <span class="c1"># [14.5, 16.0, 18.0, 12.0]</span>
+
+<span class="c1"># Transformer des données</span>
+<span class="n">etudiants</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;omar&quot;</span><span class="p">]</span>
+<span class="n">en_majuscules</span> <span class="o">=</span> <span class="p">[</span><span class="n">nom</span><span class="o">.</span><span class="n">title</span><span class="p">()</span> <span class="k">for</span> <span class="n">nom</span> <span class="ow">in</span> <span class="n">etudiants</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">en_majuscules</span><span class="p">)</span>  <span class="c1"># [&#39;Amadou&#39;, &#39;Fatou&#39;, &#39;Omar&#39;]</span>
+
+<span class="c1"># Avec condition</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">]</span>
+<span class="n">mentions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Bien&quot;</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">14</span> <span class="k">else</span> <span class="s2">&quot;Passable&quot;</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="k">else</span> <span class="s2">&quot;Insuffisant&quot;</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">notes</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mentions</span><span class="p">)</span>  <span class="c1"># [&#39;Bien&#39;, &#39;Insuffisant&#39;, &#39;Bien&#39;, &#39;Insuffisant&#39;, &#39;Bien&#39;]</span>
+</pre></div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Compréhension vs boucle classique</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ces deux codes font la même chose :</span>
+
+<span class="c1"># Boucle classique</span>
+<span class="n">carres</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="n">carres</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># List comprehension (plus court, plus &quot;pythonique&quot;)</span>
+<span class="n">carres</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<p>Utilise les list comprehensions pour des transformations <strong>simples</strong>. Pour des logiques complexes, la boucle classique reste plus lisible.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+---
+
+## Résumé de la leçon
+
+```{admonition} Ce qu&#39;il faut retenir
+:class: tip
+
+```python
+# for — nombre d&#39;itérations connu ou séquence à parcourir
+for element in sequence:
+    ...
+
+for i in range(début, fin, pas):
+    ...
+
+# while — répéter tant qu&#39;une condition est vraie
+while condition:
+    ...
+
+# Contrôle de boucle
+break     # sortir de la boucle
+continue  # passer à l&#39;itération suivante
+
+# Helpers
+enumerate(liste)         # → (index, valeur)
+zip(liste1, liste2)      # → (val1, val2) en parallèle
+
+# List comprehension
+[expr for x in iter]
+[expr for x in iter if condition]
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+---
+
+## TP 5 — Jeu du plus ou moins
+
+```{admonition} Exercice à faire en TD (45 minutes)
+:class: warning
+
+### Objectif
+Créer un jeu interactif en utilisant les boucles et les conditions.
+
+### Consignes
+
+Crée `jeu_plus_ou_moins.py` :
+
+**1. Le jeu de base (8 pts)**
+- L&#39;ordinateur choisit un nombre aléatoire entre 1 et 100 (utilise `import random` et `random.randint(1, 100)`)
+- Le joueur a **7 tentatives** pour deviner
+- Après chaque essai, afficher &quot;Plus grand !&quot;, &quot;Plus petit !&quot; ou &quot;Bravo !&quot;
+- Afficher le nombre de tentatives utilisées
+
+**2. Gestion des erreurs (4 pts)**
+- Si le joueur tape autre chose qu&#39;un entier, afficher un message d&#39;erreur (cette tentative n&#39;est pas comptée)
+- Si le joueur tape un nombre hors de [1, 100], afficher un avertissement
+
+**3. Rejouer (4 pts)**
+- À la fin (victoire ou défaite), demander &quot;Rejouer ? (oui/non)&quot;
+- Compter et afficher les statistiques (parties jouées, gagnées, perdues)
+
+**4. Affichage amélioré (4 pts)**
+Exemple d&#39;affichage :
+</pre></div>
+</div>
+<p>╔════════════════════════════════╗
+║    JEU : PLUS OU MOINS 🎲     ║
+║    Trouvez le nombre (1-100)   ║
+╚════════════════════════════════╝</p>
+<p>Tentative 1/7 → Votre réponse : 50
+📉 Plus petit !</p>
+<p>Tentative 2/7 → Votre réponse : 25
+📈 Plus grand !</p>
+<p>Tentative 3/7 → Votre réponse : 37
+🎉 BRAVO ! Trouvé en 3 tentatives !</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+<span class="c1">### Bonus</span>
+<span class="n">Ajouter</span> <span class="n">un</span> <span class="n">système</span> <span class="n">de</span> <span class="n">score</span> <span class="n">basé</span> <span class="n">sur</span> <span class="n">le</span> <span class="n">nombre</span> <span class="n">de</span> <span class="n">tentatives</span> <span class="p">:</span>
+<span class="o">-</span> <span class="mi">1</span> <span class="n">tentative</span> <span class="o">=</span> <span class="mi">100</span> <span class="n">pts</span><span class="p">,</span> <span class="mi">2</span> <span class="o">=</span> <span class="mi">90</span> <span class="n">pts</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="mi">7</span> <span class="o">=</span> <span class="mi">40</span> <span class="n">pts</span>
+<span class="o">-</span> <span class="n">Afficher</span> <span class="n">un</span> <span class="n">classement</span> <span class="n">des</span> <span class="n">meilleures</span> <span class="n">parties</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="06-fonctions.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title"><span class="section-number">1.11. </span>1.6 Fonctions</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="04-conditions.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title"><span class="section-number">1.9. </span>1.4 Structures conditionnelles</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, CESAG — Dakar
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">1.10. 1.5 Boucles et itérations</a><ul>
+<li><a class="reference internal" href="#la-boucle-for-iteration-sur-une-sequence">1.10.1. 1.5.1 La boucle <code class="docutils literal notranslate"><span class="pre">for</span></code> — itération sur une séquence</a><ul>
+<li><a class="reference internal" href="#enumerate-avoir-l-index-et-la-valeur">1.10.1.1. <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> — avoir l’index ET la valeur</a></li>
+<li><a class="reference internal" href="#zip-parcourir-deux-listes-en-parallele">1.10.1.2. <code class="docutils literal notranslate"><span class="pre">zip()</span></code> — parcourir deux listes en parallèle</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#la-fonction-range">1.10.2. 1.5.2 La fonction <code class="docutils literal notranslate"><span class="pre">range()</span></code></a><ul>
+<li><a class="reference internal" href="#application-table-de-multiplication">1.10.2.1. Application : table de multiplication</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#la-boucle-while">1.10.3. 1.5.3 La boucle <code class="docutils literal notranslate"><span class="pre">while</span></code></a><ul>
+<li><a class="reference internal" href="#saisie-avec-validation">1.10.3.1. Saisie avec validation</a></li>
+<li><a class="reference internal" href="#menu-interactif">1.10.3.2. Menu interactif</a></li>
+<li><a class="reference internal" href="#continue-sauter-l-iteration-courante">1.10.3.3. <code class="docutils literal notranslate"><span class="pre">continue</span></code> — sauter l’itération courante</a></li>
+<li><a class="reference internal" href="#combinaison-break-while-true">1.10.3.4. Combinaison break + while True</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#else-sur-une-boucle">1.10.4. 1.5.5 <code class="docutils literal notranslate"><span class="pre">else</span></code> sur une boucle</a></li>
+<li><a class="reference internal" href="#boucles-imbriquees">1.10.5. 1.5.6 Boucles imbriquées</a></li>
+<li><a class="reference internal" href="#les-comprehensions-de-liste-list-comprehensions">1.10.6. 1.5.7 Les compréhensions de liste (list comprehensions)</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=e2745ff1"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/translations.js?v=041d0952"></script>
+    </body>
+</html>

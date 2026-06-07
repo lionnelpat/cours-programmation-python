@@ -1,0 +1,695 @@
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Recherche" href="search.html"><link rel="next" title="Plan détaillé du cours" href="plan-du-cours.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>Cours Python — CESAG L1 MIAGE</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e75ff66a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #1A7A2A;
+  --color-brand-content: #1A7A2A;
+  --color-sidebar-background: #f4f9f4;
+  --color-sidebar-background-border: #c8dfc8;
+  --color-sidebar-caption-text: #1A7A2A;
+  --color-sidebar-link-text: #2c2c2c;
+  --color-sidebar-link-text--top-level: #111111;
+  --color-sidebar-item-background--hover: #dceede;
+  --color-sidebar-item-background--current: #E8420A;
+  --color-sidebar-item-expander-background: transparent;
+  --color-sidebar-item-expander-background--hover: #dceede;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7faf7;
+  --color-background-border: #dde8dd;
+  --color-foreground-primary: #1c1c1c;
+  --color-foreground-secondary: #444444;
+  --color-foreground-muted: #666666;
+  --color-code-background: #f4f8f4;
+  --color-code-foreground: #1c2e1c;
+  --color-link: #1A7A2A;
+  --color-link--hover: #E8420A;
+  --color-link-underline: transparent;
+  --color-link-underline--hover: #E8420A;
+  --color-highlighted-background: #fff5ef;
+  --color-highlighted-text: #2e1a10;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="#"><div class="brand">Cours Python — CESAG L1 MIAGE</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="#">
+  
+  <span class="sidebar-brand-text">Cours Python — CESAG L1 MIAGE</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">📋 Plan du cours</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plan-du-cours.html">Plan détaillé du cours</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🐍 Partie 1 — Les bases de Python</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="partie1-bases/index.html">1. Partie 1 — Les bases de Python</a><input aria-label="Toggle navigation of 1. Partie 1 — Les bases de Python" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/01-environnement.html">1.1. 1.1 Environnement de travail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/01-environnement.html#bienvenue-au-cesag-python">1.2. =================================
+Bienvenue au CESAG — Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/01-environnement.html#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">1.3. Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html">1.4. 1.2 Variables et types de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html#bulletin-de-notes-cesag">1.5. ========================================
+BULLETIN DE NOTES — CESAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html#moyenne-14-40-20-72-0-note-max-18-00-note-min-11-50">1.6. Moyenne   :  14.40 / 20  (72.0%)
+Note max  :  18.00
+Note min  :  11.50</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html#mention-bien">1.7. Mention   : Bien</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/03-structures-donnees.html">1.8. 1.3 Structures de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/04-conditions.html">1.9. 1.4 Structures conditionnelles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/05-boucles.html">1.10. 1.5 Boucles et itérations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/06-fonctions.html">1.11. 1.6 Fonctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/07-erreurs.html">1.12. 1.7 Gestion des erreurs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/08-modules.html">1.13. 1.8 Modules et bibliothèque standard</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔷 Partie 2 — Programmation Orientée Objet</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="partie2-poo/index.html">1. Partie 2 — Programmation Orientée Objet</a><input aria-label="Toggle navigation of 1. Partie 2 — Programmation Orientée Objet" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/09-env-virtuels.html">1.1. 2.1 Environnements virtuels et pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/10-classes.html">1.2. 2.2 Classes et objets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/11-heritage.html">1.3. 2.3 Héritage et polymorphisme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/12-bibliotheques.html">1.4. 2.4 Bibliothèques tierces — pandas</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/index.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="introduction-a-la-programmation-avec-python">
+<h1>Introduction à la Programmation avec Python<a class="headerlink" href="#introduction-a-la-programmation-avec-python" title="Lien vers cette rubrique">¶</a></h1>
+<img alt="Niveau débutant" src="https://img.shields.io/badge/Niveau-Débutant-green" />
+<img alt="30 heures" src="https://img.shields.io/badge/Volume-30h-orange" />
+<img alt="CESAG L1 MIAGE" src="https://img.shields.io/badge/CESAG-L1%20MIAGE-1A7A2A" />
+<img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-blue" />
+<hr class="docutils" />
+<p>Bienvenue dans le support de cours <strong>Introduction à la Programmation avec Python</strong>.</p>
+<p>Ce cours est destiné aux étudiants de <strong>Licence 1 MIAGE</strong> du CESAG (Centre Africain d’Études Supérieures en Gestion), Dakar. Il ne nécessite <strong>aucun prérequis</strong> en programmation — nous partons de zéro.</p>
+<div class="tip admonition">
+<p class="admonition-title">Comment utiliser ce support</p>
+<ul class="simple">
+<li><p>🖥️ <strong>Code</strong> chaque exemple dans VS Code — ne te contente pas de lire</p></li>
+<li><p>💡 <strong>Teste</strong> les variantes : change les valeurs, casse le code, observe les erreurs</p></li>
+<li><p>✅ <strong>Réalise</strong> les exercices avant de regarder la correction</p></li>
+<li><p>🔁 <strong>Reviens</strong> sur les leçons précédentes si quelque chose n’est pas clair</p></li>
+</ul>
+</div>
+<hr class="docutils" />
+<section id="structure-du-cours-30-heures">
+<h2>Structure du cours — 30 heures<a class="headerlink" href="#structure-du-cours-30-heures" title="Lien vers cette rubrique">¶</a></h2>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 6.0%" />
+<col style="width: 10.0%" />
+<col style="width: 44.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>Séance</p></th>
+<th class="head"><p>Contenu</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Durée</p></th>
+<th class="head"><p>Leçon</p></th>
+<th class="head"><p>Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>S1</p></td>
+<td><p>Séance 1</p></td>
+<td><p>Environnement (VS Code, terminal, Python) + Variables et types</p></td>
+<td><p>CM + TD</p></td>
+<td><p>5h</p></td>
+<td><p>1.1 + 1.2</p></td>
+<td><p>Bases</p></td>
+</tr>
+<tr class="row-odd"><td><p>S2</p></td>
+<td><p>Séance 2</p></td>
+<td><p>Structures de données + Structures conditionnelles</p></td>
+<td><p>CM + TD</p></td>
+<td><p>5h</p></td>
+<td><p>1.3 + 1.4</p></td>
+<td><p>Bases</p></td>
+</tr>
+<tr class="row-even"><td><p>S3</p></td>
+<td><p>Séance 3</p></td>
+<td><p>Boucles et itérations + Fonctions</p></td>
+<td><p>CM + TD</p></td>
+<td><p>5h</p></td>
+<td><p>1.5 + 1.6</p></td>
+<td><p>Bases</p></td>
+</tr>
+<tr class="row-odd"><td><p>S4</p></td>
+<td><p>Séance 4</p></td>
+<td><p>Gestion des erreurs + Modules et bibliothèques standard</p></td>
+<td><p>CM + TD</p></td>
+<td><p>5h</p></td>
+<td><p>1.7 + 1.8</p></td>
+<td><p>Bases</p></td>
+</tr>
+<tr class="row-even"><td><p>S5</p></td>
+<td><p>Séance 5</p></td>
+<td><p>Environnements virtuels, pip + Classes et objets</p></td>
+<td><p>CM + TD</p></td>
+<td><p>5h</p></td>
+<td><p>2.1 + 2.2</p></td>
+<td><p>POO</p></td>
+</tr>
+<tr class="row-odd"><td><p>S6</p></td>
+<td><p>Séance 6</p></td>
+<td><p>Héritage et polymorphisme + Bibliothèques tierces (pandas)</p></td>
+<td><p>CM + TD</p></td>
+<td><p>5h</p></td>
+<td><p>2.3 + 2.4</p></td>
+<td><p>POO</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">📋 Plan du cours</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plan-du-cours.html">Plan détaillé du cours</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plan-du-cours.html#partie-1-les-bases-de-python">Partie 1 — Les bases de Python</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#environnement-de-travail">1.1 Environnement de travail</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#variables-et-types-de-donnees">1.2 Variables et types de données</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#structures-de-donnees">1.3 Structures de données</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#structures-conditionnelles">1.4 Structures conditionnelles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#boucles-et-iterations">1.5 Boucles et itérations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#fonctions">1.6 Fonctions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#gestion-des-erreurs">1.7 Gestion des erreurs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#modules-et-bibliotheque-standard">1.8 Modules et bibliothèque standard</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="plan-du-cours.html#partie-2-programmation-orientee-objet">Partie 2 — Programmation Orientée Objet</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#environnements-virtuels-et-pip">2.1 Environnements virtuels et pip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#classes-et-objets">2.2 Classes et objets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#heritage-et-polymorphisme">2.3 Héritage et polymorphisme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plan-du-cours.html#bibliotheques-tierces-pandas">2.4 Bibliothèques tierces — pandas</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">🐍 Partie 1 — Les bases de Python</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="partie1-bases/index.html">1. Partie 1 — Les bases de Python</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/01-environnement.html">1.1. 1.1 Environnement de travail</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/01-environnement.html#installer-python-3">1.1.1. 1.1.1 Installer Python 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/01-environnement.html#installer-et-configurer-vs-code">1.1.2. 1.1.2 Installer et configurer VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/01-environnement.html#le-terminal-commandes-de-base">1.1.3. 1.1.3 Le terminal — commandes de base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/01-environnement.html#creer-et-executer-un-premier-script-python">1.1.4. 1.1.4 Créer et exécuter un premier script Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/01-environnement.html#l-interpreteur-interactif-python-repl">1.1.5. 1.1.5 L’interpréteur interactif Python (REPL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/01-environnement.html#resume-de-la-lecon">1.1.6. Résumé de la leçon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/01-environnement.html#tp-1-mon-premier-programme-python">1.1.7. TP 1 — Mon premier programme Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/01-environnement.html#bienvenue-au-cesag-python">1.2. =================================
+Bienvenue au CESAG — Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/01-environnement.html#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">1.3. Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html">1.4. 1.2 Variables et types de données</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#qu-est-ce-qu-une-variable">1.4.1. 1.2.1 Qu’est-ce qu’une variable ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#les-types-de-donnees-fondamentaux">1.4.2. 1.2.2 Les types de données fondamentaux</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#regles-de-nommage-et-conventions">1.4.3. 1.2.3 Règles de nommage et conventions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#les-operateurs-arithmetiques">1.4.4. 1.2.4 Les opérateurs arithmétiques</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#les-operateurs-de-comparaison-et-logiques">1.4.5. 1.2.5 Les opérateurs de comparaison et logiques</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#la-fonction-input-lire-une-entree-utilisateur">1.4.6. 1.2.6 La fonction <code class="docutils literal notranslate"><span class="pre">input()</span></code> — lire une entrée utilisateur</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#les-f-strings-affichage-formate">1.4.7. 1.2.8 Les f-strings — affichage formaté</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#resume-de-la-lecon">1.4.8. Résumé de la leçon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#tp-2-calculatrice-de-moyenne-cesag">1.4.9. TP 2 — Calculatrice de moyenne CESAG</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html#bulletin-de-notes-cesag">1.5. ========================================
+BULLETIN DE NOTES — CESAG</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#etudiant-amadou-diallo-semestre-1-annee-2025-2026">1.5.1. Étudiant  : Amadou DIALLO
+Semestre  : 1 — Année 2025-2026</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/02-variables.html#note-1-14-00-20-note-2-16-50-20-note-3-12-00-20-note-4-18-00-20-note-5-11-50-20">1.5.2. Note 1    :  14.00 / 20
+Note 2    :  16.50 / 20
+Note 3    :  12.00 / 20
+Note 4    :  18.00 / 20
+Note 5    :  11.50 / 20</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html#moyenne-14-40-20-72-0-note-max-18-00-note-min-11-50">1.6. Moyenne   :  14.40 / 20  (72.0%)
+Note max  :  18.00
+Note min  :  11.50</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/02-variables.html#mention-bien">1.7. Mention   : Bien</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/03-structures-donnees.html">1.8. 1.3 Structures de données</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#les-listes-list">1.8.1. 1.3.1 Les listes <code class="docutils literal notranslate"><span class="pre">list</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#methodes-des-listes">1.8.2. 1.3.2 Méthodes des listes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#le-slicing-extraire-des-sous-sequences">1.8.3. 1.3.3 Le slicing — extraire des sous-séquences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#les-tuples-tuple">1.8.4. 1.3.4 Les tuples <code class="docutils literal notranslate"><span class="pre">tuple</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#les-dictionnaires-dict">1.8.5. 1.3.5 Les dictionnaires <code class="docutils literal notranslate"><span class="pre">dict</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#methodes-des-dictionnaires">1.8.6. 1.3.6 Méthodes des dictionnaires</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#les-ensembles-set">1.8.7. 1.3.7 Les ensembles <code class="docutils literal notranslate"><span class="pre">set</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#quand-utiliser-quelle-structure">1.8.8. 1.3.8 Quand utiliser quelle structure ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#resume-de-la-lecon">1.8.9. Résumé de la leçon</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/03-structures-donnees.html#tp-3-annuaire-etudiant-cesag">1.8.10. TP 3 — Annuaire étudiant CESAG</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/04-conditions.html">1.9. 1.4 Structures conditionnelles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/04-conditions.html#l-instruction-if">1.9.1. 1.4.1 L’instruction <code class="docutils literal notranslate"><span class="pre">if</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/04-conditions.html#if-elif-else-conditions-multiples">1.9.2. 1.4.3 <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">/</span> <span class="pre">elif</span> <span class="pre">/</span> <span class="pre">else</span></code> — conditions multiples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/04-conditions.html#les-operateurs-in-et-not-in">1.9.3. 1.4.4 Les opérateurs <code class="docutils literal notranslate"><span class="pre">in</span></code> et <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">in</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/04-conditions.html#l-expression-conditionnelle-ternaire">1.9.4. 1.4.5 L’expression conditionnelle ternaire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/04-conditions.html#combinaison-de-conditions">1.9.5. 1.4.6 Combinaison de conditions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/04-conditions.html#imbrication-de-conditions">1.9.6. 1.4.7 Imbrication de conditions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/05-boucles.html">1.10. 1.5 Boucles et itérations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/05-boucles.html#la-boucle-for-iteration-sur-une-sequence">1.10.1. 1.5.1 La boucle <code class="docutils literal notranslate"><span class="pre">for</span></code> — itération sur une séquence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/05-boucles.html#la-fonction-range">1.10.2. 1.5.2 La fonction <code class="docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/05-boucles.html#la-boucle-while">1.10.3. 1.5.3 La boucle <code class="docutils literal notranslate"><span class="pre">while</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/05-boucles.html#else-sur-une-boucle">1.10.4. 1.5.5 <code class="docutils literal notranslate"><span class="pre">else</span></code> sur une boucle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/05-boucles.html#boucles-imbriquees">1.10.5. 1.5.6 Boucles imbriquées</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/05-boucles.html#les-comprehensions-de-liste-list-comprehensions">1.10.6. 1.5.7 Les compréhensions de liste (list comprehensions)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/06-fonctions.html">1.11. 1.6 Fonctions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#definir-une-fonction-avec-def">1.11.1. 1.6.1 Définir une fonction avec <code class="docutils literal notranslate"><span class="pre">def</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#parametres-et-arguments">1.11.2. 1.6.2 Paramètres et arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#la-valeur-de-retour-return">1.11.3. 1.6.3 La valeur de retour <code class="docutils literal notranslate"><span class="pre">return</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#parametres-par-defaut">1.11.4. 1.6.4 Paramètres par défaut</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#portee-des-variables-locale-vs-globale">1.11.5. 1.6.5 Portée des variables : locale vs globale</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#fonctions-recursives">1.11.6. 1.6.7 Fonctions récursives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#fonctions-lambda">1.11.7. 1.6.8 Fonctions lambda</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/06-fonctions.html#resume-de-la-lecon">1.11.8. Résumé de la leçon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/07-erreurs.html">1.12. 1.7 Gestion des erreurs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/07-erreurs.html#les-types-d-erreurs-python">1.12.1. 1.7.1 Les types d’erreurs Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/07-erreurs.html#le-bloc-try-except">1.12.2. 1.7.2 Le bloc <code class="docutils literal notranslate"><span class="pre">try</span> <span class="pre">/</span> <span class="pre">except</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/07-erreurs.html#capturer-plusieurs-types-d-exceptions">1.12.3. 1.7.3 Capturer plusieurs types d’exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/07-erreurs.html#le-bloc-finally">1.12.4. 1.7.4 Le bloc <code class="docutils literal notranslate"><span class="pre">finally</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/07-erreurs.html#lever-une-exception-avec-raise">1.12.5. 1.7.5 Lever une exception avec <code class="docutils literal notranslate"><span class="pre">raise</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/07-erreurs.html#creer-ses-propres-exceptions">1.12.6. 1.7.6 Créer ses propres exceptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/07-erreurs.html#resume-de-la-lecon">1.12.7. Résumé de la leçon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie1-bases/08-modules.html">1.13. 1.8 Modules et bibliothèque standard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#importer-un-module">1.13.1. 1.8.1 Importer un module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#le-module-math">1.13.2. 1.8.2 Le module <code class="docutils literal notranslate"><span class="pre">math</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#le-module-random">1.13.3. 1.8.3 Le module <code class="docutils literal notranslate"><span class="pre">random</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#le-module-os">1.13.4. 1.8.4 Le module <code class="docutils literal notranslate"><span class="pre">os</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#le-module-datetime">1.13.5. 1.8.5 Le module <code class="docutils literal notranslate"><span class="pre">datetime</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#le-module-json">1.13.6. 1.8.6 Le module <code class="docutils literal notranslate"><span class="pre">json</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#creer-ses-propres-modules">1.13.7. 1.8.7 Créer ses propres modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie1-bases/08-modules.html#resume-de-la-lecon">1.13.8. Résumé de la leçon</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">🔷 Partie 2 — Programmation Orientée Objet</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="partie2-poo/index.html">1. Partie 2 — Programmation Orientée Objet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/09-env-virtuels.html">1.1. 2.1 Environnements virtuels et pip</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/09-env-virtuels.html#pourquoi-les-environnements-virtuels">1.1.1. 2.1.1 Pourquoi les environnements virtuels ?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/09-env-virtuels.html#creer-un-environnement-virtuel-avec-venv">1.1.2. 2.1.2 Créer un environnement virtuel avec <code class="docutils literal notranslate"><span class="pre">venv</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/09-env-virtuels.html#activer-et-desactiver-l-environnement">1.1.3. 2.1.3 Activer et désactiver l’environnement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/09-env-virtuels.html#installer-des-paquets-avec-pip">1.1.4. 2.1.4 Installer des paquets avec <code class="docutils literal notranslate"><span class="pre">pip</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/09-env-virtuels.html#sauvegarder-les-dependances-requirements-txt">1.1.5. 2.1.5 Sauvegarder les dépendances : <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/09-env-virtuels.html#vs-code-et-les-environnements-virtuels">1.1.6. 2.1.6 VS Code et les environnements virtuels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/09-env-virtuels.html#resume-de-la-lecon">1.1.7. Résumé de la leçon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/10-classes.html">1.2. 2.2 Classes et objets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/10-classes.html#paradigme-oriente-objet">1.2.1. 2.2.1 Paradigme orienté objet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/10-classes.html#definir-une-classe-avec-class">1.2.2. 2.2.2 Définir une classe avec <code class="docutils literal notranslate"><span class="pre">class</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/10-classes.html#le-constructeur-init-et-self">1.2.3. 2.2.3 Le constructeur <code class="docutils literal notranslate"><span class="pre">__init__</span></code> et <code class="docutils literal notranslate"><span class="pre">self</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/10-classes.html#les-methodes-speciales-dunder-methods">1.2.4. 2.2.5 Les méthodes spéciales (dunder methods)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/10-classes.html#encapsulation-attributs-prives-et-proprietes">1.2.5. 2.2.6 Encapsulation — attributs privés et propriétés</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/10-classes.html#resume-de-la-lecon">1.2.6. Résumé de la leçon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/11-heritage.html">1.3. 2.3 Héritage et polymorphisme</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#le-principe-d-heritage">1.3.1. 2.3.1 Le principe d’héritage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#syntaxe-de-l-heritage-en-python">1.3.2. 2.3.2 Syntaxe de l’héritage en Python</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#redefinir-override-une-methode">1.3.3. 2.3.3 Redéfinir (override) une méthode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#la-fonction-super">1.3.4. 2.3.4 La fonction <code class="docutils literal notranslate"><span class="pre">super()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#heritage-multiple">1.3.5. 2.3.5 Héritage multiple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#polymorphisme">1.3.6. 2.3.6 Polymorphisme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#isinstance-et-issubclass">1.3.7. 2.3.7 <code class="docutils literal notranslate"><span class="pre">isinstance()</span></code> et <code class="docutils literal notranslate"><span class="pre">issubclass()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#classes-abstraites-avec-abc">1.3.8. 2.3.8 Classes abstraites avec <code class="docutils literal notranslate"><span class="pre">abc</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/11-heritage.html#resume-de-la-lecon">1.3.9. Résumé de la leçon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="partie2-poo/12-bibliotheques.html">1.4. 2.4 Bibliothèques tierces — pandas</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#installer-pandas">1.4.1. 2.4.1 Installer pandas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#le-dataframe-la-structure-centrale-de-pandas">1.4.2. 2.4.2 Le DataFrame — la structure centrale de pandas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#creer-un-dataframe">1.4.3. 2.4.3 Créer un DataFrame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#explorer-les-donnees">1.4.4. 2.4.4 Explorer les données</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#selection-de-colonnes-et-de-lignes">1.4.5. 2.4.5 Sélection de colonnes et de lignes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#filtrer-les-donnees">1.4.6. 2.4.6 Filtrer les données</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#trier-grouper-et-agreger">1.4.7. 2.4.7 Trier, grouper et agréger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#lire-et-ecrire-des-fichiers-csv-et-excel">1.4.8. 2.4.8 Lire et écrire des fichiers CSV et Excel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#exemple-complet-analyse-de-la-promotion-cesag">1.4.9. Exemple complet — Analyse de la promotion CESAG</a></li>
+<li class="toctree-l3"><a class="reference internal" href="partie2-poo/12-bibliotheques.html#resume-de-la-lecon">1.4.10. Résumé de la leçon</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<hr class="docutils" />
+<section id="telechargement-hors-ligne">
+<h2>Téléchargement hors-ligne<a class="headerlink" href="#telechargement-hors-ligne" title="Lien vers cette rubrique">¶</a></h2>
+<div class="tip admonition">
+<p class="admonition-title">Cours disponible en PDF et ePub</p>
+<p>Télécharge ce support pour réviser <strong>sans connexion Internet</strong>.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Format</p></th>
+<th class="head"><p>Contenu</p></th>
+<th class="head"><p>Lien</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>PDF</strong></p></td>
+<td><p>Version imprimable, idéale pour réviser sur papier ou tablette</p></td>
+<td><p><a class="reference external" href="https://cours-python-cesag.readthedocs.io/_/downloads/fr/latest/pdf/">Télécharger le PDF</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ePub</strong></p></td>
+<td><p>Version pour liseuse électronique</p></td>
+<td><p><a class="reference external" href="https://cours-python-cesag.readthedocs.io/_/downloads/fr/latest/epub/">Télécharger l’ePub</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr class="docutils" />
+<div class="note admonition">
+<p class="admonition-title">À propos de ce cours</p>
+<div class="line-block">
+<div class="line"><strong>Établissement</strong> : CESAG — Dakar, Sénégal</div>
+<div class="line"><strong>Programme</strong> : Licence 1 MIAGE (Mathématiques et Informatique Appliquées à la Gestion)</div>
+<div class="line"><strong>Volume horaire</strong> : 30 heures (6 séances × 5h)</div>
+<div class="line"><strong>Langage</strong> : Python 3.12</div>
+<div class="line"><strong>Année académique</strong> : 2025–2026</div>
+</div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="plan-du-cours.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Plan détaillé du cours</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, CESAG — Dakar
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Introduction à la Programmation avec Python</a><ul>
+<li><a class="reference internal" href="#structure-du-cours-30-heures">Structure du cours — 30 heures</a><ul>
+</ul>
+</li>
+<li><a class="reference internal" href="#telechargement-hors-ligne">Téléchargement hors-ligne</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=e2745ff1"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/translations.js?v=041d0952"></script>
+    </body>
+</html>

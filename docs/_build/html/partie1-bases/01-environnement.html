@@ -1,0 +1,769 @@
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="1.4. 1.2 Variables et types de données" href="02-variables.html"><link rel="prev" title="1. Partie 1 — Les bases de Python" href="index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>1.1. 1.1 Environnement de travail - Cours Python — CESAG L1 MIAGE</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e75ff66a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #1A7A2A;
+  --color-brand-content: #1A7A2A;
+  --color-sidebar-background: #f4f9f4;
+  --color-sidebar-background-border: #c8dfc8;
+  --color-sidebar-caption-text: #1A7A2A;
+  --color-sidebar-link-text: #2c2c2c;
+  --color-sidebar-link-text--top-level: #111111;
+  --color-sidebar-item-background--hover: #dceede;
+  --color-sidebar-item-background--current: #E8420A;
+  --color-sidebar-item-expander-background: transparent;
+  --color-sidebar-item-expander-background--hover: #dceede;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7faf7;
+  --color-background-border: #dde8dd;
+  --color-foreground-primary: #1c1c1c;
+  --color-foreground-secondary: #444444;
+  --color-foreground-muted: #666666;
+  --color-code-background: #f4f8f4;
+  --color-code-foreground: #1c2e1c;
+  --color-link: #1A7A2A;
+  --color-link--hover: #E8420A;
+  --color-link-underline: transparent;
+  --color-link-underline--hover: #E8420A;
+  --color-highlighted-background: #fff5ef;
+  --color-highlighted-text: #2e1a10;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Cours Python — CESAG L1 MIAGE</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Cours Python — CESAG L1 MIAGE</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">📋 Plan du cours</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plan-du-cours.html">Plan détaillé du cours</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🐍 Partie 1 — Les bases de Python</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">1. Partie 1 — Les bases de Python</a><input aria-label="Toggle navigation of 1. Partie 1 — Les bases de Python" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">1.1. 1.1 Environnement de travail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bienvenue-au-cesag-python">1.2. =================================
+Bienvenue au CESAG — Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">1.3. Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html">1.4. 1.2 Variables et types de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#bulletin-de-notes-cesag">1.5. ========================================
+BULLETIN DE NOTES — CESAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#moyenne-14-40-20-72-0-note-max-18-00-note-min-11-50">1.6. Moyenne   :  14.40 / 20  (72.0%)
+Note max  :  18.00
+Note min  :  11.50</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#mention-bien">1.7. Mention   : Bien</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-structures-donnees.html">1.8. 1.3 Structures de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-conditions.html">1.9. 1.4 Structures conditionnelles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-boucles.html">1.10. 1.5 Boucles et itérations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-fonctions.html">1.11. 1.6 Fonctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-erreurs.html">1.12. 1.7 Gestion des erreurs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-modules.html">1.13. 1.8 Modules et bibliothèque standard</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔷 Partie 2 — Programmation Orientée Objet</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../partie2-poo/index.html">1. Partie 2 — Programmation Orientée Objet</a><input aria-label="Toggle navigation of 1. Partie 2 — Programmation Orientée Objet" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/09-env-virtuels.html">1.1. 2.1 Environnements virtuels et pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/10-classes.html">1.2. 2.2 Classes et objets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/11-heritage.html">1.3. 2.3 Héritage et polymorphisme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/12-bibliotheques.html">1.4. 2.4 Bibliothèques tierces — pandas</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/partie1-bases/01-environnement.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="environnement-de-travail">
+<h1><span class="section-number">1.1. </span>1.1 Environnement de travail<a class="headerlink" href="#environnement-de-travail" title="Lien vers cette rubrique">¶</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">Objectifs de cette leçon</p>
+<p>À la fin de cette leçon, tu sauras :</p>
+<ul class="simple">
+<li><p>Installer Python 3 et vérifier que tout fonctionne</p></li>
+<li><p>Utiliser VS Code comme éditeur de code professionnel</p></li>
+<li><p>Naviguer dans le terminal (invite de commande)</p></li>
+<li><p>Créer et exécuter ton premier script Python</p></li>
+<li><p>Utiliser l’interpréteur interactif Python</p></li>
+</ul>
+</div>
+<hr class="docutils" />
+<section id="installer-python-3">
+<h2><span class="section-number">1.1.1. </span>1.1.1 Installer Python 3<a class="headerlink" href="#installer-python-3" title="Lien vers cette rubrique">¶</a></h2>
+<section id="telecharger-python">
+<h3><span class="section-number">1.1.1.1. </span>Télécharger Python<a class="headerlink" href="#telecharger-python" title="Lien vers cette rubrique">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Va sur <a class="reference external" href="https://www.python.org/downloads/">python.org/downloads</a></p></li>
+<li><p>Clique sur <strong>« Download Python 3.12.x »</strong> (la version stable la plus récente)</p></li>
+<li><p>Lance l’installateur</p></li>
+</ol>
+<div class="warning admonition">
+<p class="admonition-title">Important — Windows</p>
+<p>Sur Windows, <strong>coche impérativement</strong> la case <strong>« Add Python to PATH »</strong> avant de cliquer sur « Install Now ». Sans ça, Python ne sera pas accessible depuis le terminal.</p>
+</div>
+</section>
+<section id="verifier-l-installation">
+<h3><span class="section-number">1.1.1.2. </span>Vérifier l’installation<a class="headerlink" href="#verifier-l-installation" title="Lien vers cette rubrique">¶</a></h3>
+<p>Ouvre un terminal et tape :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>--version
+<span class="c1"># ou selon ton système :</span>
+python3<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>Tu dois voir quelque chose comme :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Python</span> <span class="mf">3.12.3</span>
+</pre></div>
+</div>
+<p>Si tu vois un message d’erreur, Python n’est pas dans le PATH → reinstalle en cochant bien la case.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="installer-et-configurer-vs-code">
+<h2><span class="section-number">1.1.2. </span>1.1.2 Installer et configurer VS Code<a class="headerlink" href="#installer-et-configurer-vs-code" title="Lien vers cette rubrique">¶</a></h2>
+<section id="telecharger-vs-code">
+<h3><span class="section-number">1.1.2.1. </span>Télécharger VS Code<a class="headerlink" href="#telecharger-vs-code" title="Lien vers cette rubrique">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Va sur <a class="reference external" href="https://code.visualstudio.com">code.visualstudio.com</a></p></li>
+<li><p>Télécharge la version pour ton OS (Windows / macOS / Linux)</p></li>
+<li><p>Installe avec les options par défaut</p></li>
+</ol>
+</section>
+<section id="extensions-indispensables">
+<h3><span class="section-number">1.1.2.2. </span>Extensions indispensables<a class="headerlink" href="#extensions-indispensables" title="Lien vers cette rubrique">¶</a></h3>
+<p>Dans VS Code, clique sur l’icône <strong>Extensions</strong> (carré puzzle, <code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+X</span></code>) et installe :</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Extension</p></th>
+<th class="head"><p>Éditeur</p></th>
+<th class="head"><p>Utilité</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Python</strong></p></td>
+<td><p>Microsoft</p></td>
+<td><p>Coloration, IntelliSense, débogage</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Pylance</strong></p></td>
+<td><p>Microsoft</p></td>
+<td><p>Autocomplétion intelligente</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Black Formatter</strong></p></td>
+<td><p>Microsoft</p></td>
+<td><p>Formatage automatique du code</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>indent-rainbow</strong></p></td>
+<td><p>oderwat</p></td>
+<td><p>Visualise l’indentation (crucial en Python !)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="l-interface-vs-code">
+<h3><span class="section-number">1.1.2.3. </span>L’interface VS Code<a class="headerlink" href="#l-interface-vs-code" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌──────────────────────────────────────────────────────┐
+│  Barre d&#39;activité  │  Explorateur  │  Éditeur        │
+│  (icônes gauche)   │  (fichiers)   │  (ton code)     │
+│                    │               │                 │
+│  📁 Fichiers       │ mon-projet/   │ print(&quot;Bonjour&quot;)│
+│  🔍 Recherche      │  ├─ main.py   │                 │
+│  🔧 Extensions     │  └─ data.py   │                 │
+│                    │               │                 │
+└──────────────────────────────────────────────────────┘
+│  Terminal intégré (Ctrl+`) — exécute Python ici      │
+└──────────────────────────────────────────────────────┘
+</pre></div>
+</div>
+</section>
+<section id="raccourcis-vs-code-essentiels">
+<h3><span class="section-number">1.1.2.4. </span>Raccourcis VS Code essentiels<a class="headerlink" href="#raccourcis-vs-code-essentiels" title="Lien vers cette rubrique">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Raccourci</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+``</span> </code></p></td>
+<td><p>Ouvrir/fermer le terminal intégré</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+S</span></code></p></td>
+<td><p>Sauvegarder</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+P</span></code></p></td>
+<td><p>Palette de commandes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+/</span></code></p></td>
+<td><p>Commenter/décommenter une ligne</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Shift+Alt+F</span></code></p></td>
+<td><p>Formater le fichier</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">F5</span></code></p></td>
+<td><p>Exécuter en mode débogage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+F5</span></code></p></td>
+<td><p>Exécuter sans débogage</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="le-terminal-commandes-de-base">
+<h2><span class="section-number">1.1.3. </span>1.1.3 Le terminal — commandes de base<a class="headerlink" href="#le-terminal-commandes-de-base" title="Lien vers cette rubrique">¶</a></h2>
+<p>Le terminal (ou invite de commande) est l’outil qui te permet de <strong>parler directement à ton ordinateur</strong> par des commandes texte. En programmation, c’est incontournable.</p>
+<div class="tip admonition">
+<p class="admonition-title">Ouvrir le terminal</p>
+<ul class="simple">
+<li><p><strong>Windows</strong> : <code class="docutils literal notranslate"><span class="pre">Win</span> <span class="pre">+</span> <span class="pre">R</span></code> → tape <code class="docutils literal notranslate"><span class="pre">cmd</span></code> ou <code class="docutils literal notranslate"><span class="pre">powershell</span></code> → Entrée</p></li>
+<li><p><strong>macOS</strong> : <code class="docutils literal notranslate"><span class="pre">Cmd</span> <span class="pre">+</span> <span class="pre">Espace</span></code> → tape <code class="docutils literal notranslate"><span class="pre">terminal</span></code> → Entrée</p></li>
+<li><p><strong>Linux</strong> : <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Alt</span> <span class="pre">+</span> <span class="pre">T</span></code></p></li>
+<li><p><strong>Dans VS Code</strong> : <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">``</span> </code> `` (backtick)</p></li>
+</ul>
+</div>
+<section id="navigation-dans-les-dossiers">
+<h3><span class="section-number">1.1.3.1. </span>Navigation dans les dossiers<a class="headerlink" href="#navigation-dans-les-dossiers" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Afficher le dossier courant (Print Working Directory)</span>
+<span class="nb">pwd</span>
+<span class="c1"># Windows : cd (sans argument)</span>
+
+<span class="c1"># Lister les fichiers du dossier courant</span>
+ls<span class="w">          </span><span class="c1"># macOS / Linux</span>
+dir<span class="w">         </span><span class="c1"># Windows</span>
+
+<span class="c1"># Se déplacer dans un dossier (Change Directory)</span>
+<span class="nb">cd</span><span class="w"> </span>Documents
+<span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;Mes Documents&quot;</span><span class="w">   </span><span class="c1"># Si le nom contient des espaces → guillemets</span>
+
+<span class="c1"># Remonter d&#39;un niveau (dossier parent)</span>
+<span class="nb">cd</span><span class="w"> </span>..
+
+<span class="c1"># Aller directement à l&#39;accueil</span>
+<span class="nb">cd</span><span class="w"> </span>~<span class="w">        </span><span class="c1"># macOS / Linux</span>
+<span class="nb">cd</span><span class="w"> </span>%USERPROFILE%<span class="w">   </span><span class="c1"># Windows</span>
+
+<span class="c1"># Créer un dossier (MaKe DIRectory)</span>
+mkdir<span class="w"> </span>mon-projet
+
+<span class="c1"># Exemple de session complète</span>
+<span class="nb">cd</span><span class="w"> </span>~
+mkdir<span class="w"> </span>cours-python
+<span class="nb">cd</span><span class="w"> </span>cours-python
+</pre></div>
+</div>
+</section>
+<section id="creer-un-dossier-de-travail-pour-le-cours">
+<h3><span class="section-number">1.1.3.2. </span>Créer un dossier de travail pour le cours<a class="headerlink" href="#creer-un-dossier-de-travail-pour-le-cours" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Crée le dossier principal du cours</span>
+mkdir<span class="w"> </span>cours-python-cesag
+<span class="nb">cd</span><span class="w"> </span>cours-python-cesag
+mkdir<span class="w"> </span>seance1
+<span class="nb">cd</span><span class="w"> </span>seance1
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="creer-et-executer-un-premier-script-python">
+<h2><span class="section-number">1.1.4. </span>1.1.4 Créer et exécuter un premier script Python<a class="headerlink" href="#creer-et-executer-un-premier-script-python" title="Lien vers cette rubrique">¶</a></h2>
+<section id="etape-1-creer-le-fichier-dans-vs-code">
+<h3><span class="section-number">1.1.4.1. </span>Étape 1 — Créer le fichier dans VS Code<a class="headerlink" href="#etape-1-creer-le-fichier-dans-vs-code" title="Lien vers cette rubrique">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Dans VS Code : <strong>Fichier → Ouvrir le dossier</strong> → sélectionne <code class="docutils literal notranslate"><span class="pre">cours-python-cesag/seance1</span></code></p></li>
+<li><p>Clique sur l’icône <strong>Nouveau fichier</strong> dans l’explorateur</p></li>
+<li><p>Nomme-le <code class="docutils literal notranslate"><span class="pre">bonjour.py</span></code> (l’extension <code class="docutils literal notranslate"><span class="pre">.py</span></code> est obligatoire)</p></li>
+</ol>
+</section>
+<section id="etape-2-ecrire-le-code">
+<h3><span class="section-number">1.1.4.2. </span>Étape 2 — Écrire le code<a class="headerlink" href="#etape-2-ecrire-le-code" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mon premier programme Python</span>
+<span class="c1"># Fichier : bonjour.py</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bonjour, CESAG !&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Je commence à apprendre Python.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Étudiant en L1 MIAGE — Dakar, Sénégal&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="etape-3-executer-le-script">
+<h3><span class="section-number">1.1.4.3. </span>Étape 3 — Exécuter le script<a class="headerlink" href="#etape-3-executer-le-script" title="Lien vers cette rubrique">¶</a></h3>
+<p>Dans le terminal intégré de VS Code :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>bonjour.py
+<span class="c1"># ou</span>
+python3<span class="w"> </span>bonjour.py
+</pre></div>
+</div>
+<p><strong>Résultat attendu :</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Bonjour, CESAG !
+Je commence à apprendre Python.
+Étudiant en L1 MIAGE — Dakar, Sénégal
+</pre></div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Que se passe-t-il ?</p>
+<p>Python <strong>lit ton fichier ligne par ligne</strong> de haut en bas et <strong>exécute</strong> chaque instruction.
+<code class="docutils literal notranslate"><span class="pre">print()</span></code> est une <strong>fonction</strong> qui affiche du texte dans le terminal.
+Le texte entre guillemets <code class="docutils literal notranslate"><span class="pre">&quot;...&quot;</span></code> s’appelle une <strong>chaîne de caractères</strong> (string).</p>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="l-interpreteur-interactif-python-repl">
+<h2><span class="section-number">1.1.5. </span>1.1.5 L’interpréteur interactif Python (REPL)<a class="headerlink" href="#l-interpreteur-interactif-python-repl" title="Lien vers cette rubrique">¶</a></h2>
+<p>Le REPL (Read-Eval-Print Loop) permet de taper du Python directement et voir le résultat immédiatement — parfait pour expérimenter.</p>
+<section id="lancer-le-repl">
+<h3><span class="section-number">1.1.5.1. </span>Lancer le REPL<a class="headerlink" href="#lancer-le-repl" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python
+<span class="c1"># ou</span>
+python3
+</pre></div>
+</div>
+<p>Tu vois apparaître :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Python</span> <span class="mf">3.12.3</span> <span class="p">(</span><span class="n">main</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> 
+</pre></div>
+</div>
+<p>Le <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code> est l”<strong>invite</strong> — c’est là que tu tapes ton code.</p>
+</section>
+<section id="utiliser-le-repl">
+<h3><span class="section-number">1.1.5.2. </span>Utiliser le REPL<a class="headerlink" href="#utiliser-le-repl" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">&quot;Bonjour&quot;</span> <span class="o">+</span> <span class="s2">&quot; &quot;</span> <span class="o">+</span> <span class="s2">&quot;Dakar&quot;</span>
+<span class="go">&#39;Bonjour Dakar&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">10</span> <span class="o">/</span> <span class="mi">3</span>
+<span class="go">3.3333333333333335</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Je suis dans le REPL !&quot;</span><span class="p">)</span>
+<span class="go">Je suis dans le REPL !</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="go">&lt;class &#39;int&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="s2">&quot;Python&quot;</span><span class="p">)</span>
+<span class="go">&lt;class &#39;str&#39;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">exit</span><span class="p">()</span>   <span class="c1"># ou Ctrl+D pour quitter</span>
+</pre></div>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">REPL vs Script</p>
+<ul class="simple">
+<li><p><strong>REPL</strong> → expérimenter, tester une idée rapidement</p></li>
+<li><p><strong>Script (.py)</strong> → code à conserver, projet réel</p></li>
+</ul>
+<p>Pense au REPL comme à une calculatrice, et au script comme à un programme complet.</p>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="resume-de-la-lecon">
+<h2><span class="section-number">1.1.6. </span>Résumé de la leçon<a class="headerlink" href="#resume-de-la-lecon" title="Lien vers cette rubrique">¶</a></h2>
+<div class="tip admonition">
+<p class="admonition-title">Ce qu’il faut retenir</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Outil</p></th>
+<th class="head"><p>Rôle</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Python 3</strong></p></td>
+<td><p>Le langage de programmation</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>VS Code</strong></p></td>
+<td><p>L’éditeur où tu écris ton code</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Terminal</strong></p></td>
+<td><p>L’outil pour exécuter tes scripts</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>REPL</strong></p></td>
+<td><p>L’interpréteur interactif pour tester</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">script.py</span></code></p></td>
+<td><p>Commande pour exécuter un script</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">print(&quot;texte&quot;)</span></code></p></td>
+<td><p>Afficher du texte dans le terminal</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="tp-1-mon-premier-programme-python">
+<h2><span class="section-number">1.1.7. </span>TP 1 — Mon premier programme Python<a class="headerlink" href="#tp-1-mon-premier-programme-python" title="Lien vers cette rubrique">¶</a></h2>
+<div class="warning admonition">
+<p class="admonition-title">Exercice à faire en TD (30 minutes)</p>
+<h3 class="rubric" id="objectif">Objectif</h3>
+<p>Créer un programme Python qui se présente et effectue des calculs simples.</p>
+<h3 class="rubric" id="consignes">Consignes</h3>
+<p><strong>1. Mise en place (obligatoire)</strong></p>
+<ul class="simple">
+<li><p>Crée un dossier <code class="docutils literal notranslate"><span class="pre">tp1/</span></code> dans ton dossier de cours</p></li>
+<li><p>Crée un fichier <code class="docutils literal notranslate"><span class="pre">presentation.py</span></code></p></li>
+<li><p>Exécute-le depuis le terminal de VS Code</p></li>
+</ul>
+<p><strong>2. Programme à réaliser</strong></p>
+<p>Ton programme doit afficher :</p>
+</div>
+</section>
+</section>
+<section id="bienvenue-au-cesag-python">
+<h1><span class="section-number">1.2. </span>=================================
+Bienvenue au CESAG — Python<a class="headerlink" href="#bienvenue-au-cesag-python" title="Lien vers cette rubrique">¶</a></h1>
+</section>
+<section id="nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">
+<h1><span class="section-number">1.3. </span>Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal<a class="headerlink" href="#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal" title="Lien vers cette rubrique">¶</a></h1>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+Puis demander à l&#39;utilisateur :
+- Son prénom (`input()`)
+- L&#39;afficher dans un message de bienvenue personnalisé
+
+Puis afficher une table de multiplication de 3 (de 1×3 à 10×3) en utilisant `print()`.
+
+**3. Questions de réflexion**
+- À quoi sert l&#39;extension `.py` ?
+- Quelle est la différence entre exécuter `python fichier.py` et ouvrir le REPL ?
+- Comment afficher une ligne vide avec `print()` ?
+
+### Critères
+- Programme s&#39;exécute sans erreur : 5 pts
+- Affichage correct et lisible : 5 pts
+- Utilisation de `input()` : 5 pts
+- Table de multiplication correcte : 5 pts
+</pre></div>
+</div>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="02-variables.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title"><span class="section-number">1.4. </span>1.2 Variables et types de données</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title"><span class="section-number">1. </span>Partie 1 — Les bases de Python</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, CESAG — Dakar
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">1.1. 1.1 Environnement de travail</a><ul>
+<li><a class="reference internal" href="#installer-python-3">1.1.1. 1.1.1 Installer Python 3</a><ul>
+<li><a class="reference internal" href="#telecharger-python">1.1.1.1. Télécharger Python</a></li>
+<li><a class="reference internal" href="#verifier-l-installation">1.1.1.2. Vérifier l’installation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#installer-et-configurer-vs-code">1.1.2. 1.1.2 Installer et configurer VS Code</a><ul>
+<li><a class="reference internal" href="#telecharger-vs-code">1.1.2.1. Télécharger VS Code</a></li>
+<li><a class="reference internal" href="#extensions-indispensables">1.1.2.2. Extensions indispensables</a></li>
+<li><a class="reference internal" href="#l-interface-vs-code">1.1.2.3. L’interface VS Code</a></li>
+<li><a class="reference internal" href="#raccourcis-vs-code-essentiels">1.1.2.4. Raccourcis VS Code essentiels</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#le-terminal-commandes-de-base">1.1.3. 1.1.3 Le terminal — commandes de base</a><ul>
+<li><a class="reference internal" href="#navigation-dans-les-dossiers">1.1.3.1. Navigation dans les dossiers</a></li>
+<li><a class="reference internal" href="#creer-un-dossier-de-travail-pour-le-cours">1.1.3.2. Créer un dossier de travail pour le cours</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#creer-et-executer-un-premier-script-python">1.1.4. 1.1.4 Créer et exécuter un premier script Python</a><ul>
+<li><a class="reference internal" href="#etape-1-creer-le-fichier-dans-vs-code">1.1.4.1. Étape 1 — Créer le fichier dans VS Code</a></li>
+<li><a class="reference internal" href="#etape-2-ecrire-le-code">1.1.4.2. Étape 2 — Écrire le code</a></li>
+<li><a class="reference internal" href="#etape-3-executer-le-script">1.1.4.3. Étape 3 — Exécuter le script</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#l-interpreteur-interactif-python-repl">1.1.5. 1.1.5 L’interpréteur interactif Python (REPL)</a><ul>
+<li><a class="reference internal" href="#lancer-le-repl">1.1.5.1. Lancer le REPL</a></li>
+<li><a class="reference internal" href="#utiliser-le-repl">1.1.5.2. Utiliser le REPL</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#resume-de-la-lecon">1.1.6. Résumé de la leçon</a></li>
+<li><a class="reference internal" href="#tp-1-mon-premier-programme-python">1.1.7. TP 1 — Mon premier programme Python</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bienvenue-au-cesag-python">1.2. =================================
+Bienvenue au CESAG — Python</a></li>
+<li><a class="reference internal" href="#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">1.3. Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=e2745ff1"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/translations.js?v=041d0952"></script>
+    </body>
+</html>

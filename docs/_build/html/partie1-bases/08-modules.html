@@ -1,0 +1,799 @@
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="1. Partie 2 — Programmation Orientée Objet" href="../partie2-poo/index.html"><link rel="prev" title="1.12. 1.7 Gestion des erreurs" href="07-erreurs.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>1.13. 1.8 Modules et bibliothèque standard - Cours Python — CESAG L1 MIAGE</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e75ff66a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #1A7A2A;
+  --color-brand-content: #1A7A2A;
+  --color-sidebar-background: #f4f9f4;
+  --color-sidebar-background-border: #c8dfc8;
+  --color-sidebar-caption-text: #1A7A2A;
+  --color-sidebar-link-text: #2c2c2c;
+  --color-sidebar-link-text--top-level: #111111;
+  --color-sidebar-item-background--hover: #dceede;
+  --color-sidebar-item-background--current: #E8420A;
+  --color-sidebar-item-expander-background: transparent;
+  --color-sidebar-item-expander-background--hover: #dceede;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7faf7;
+  --color-background-border: #dde8dd;
+  --color-foreground-primary: #1c1c1c;
+  --color-foreground-secondary: #444444;
+  --color-foreground-muted: #666666;
+  --color-code-background: #f4f8f4;
+  --color-code-foreground: #1c2e1c;
+  --color-link: #1A7A2A;
+  --color-link--hover: #E8420A;
+  --color-link-underline: transparent;
+  --color-link-underline--hover: #E8420A;
+  --color-highlighted-background: #fff5ef;
+  --color-highlighted-text: #2e1a10;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Cours Python — CESAG L1 MIAGE</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Cours Python — CESAG L1 MIAGE</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">📋 Plan du cours</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plan-du-cours.html">Plan détaillé du cours</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🐍 Partie 1 — Les bases de Python</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">1. Partie 1 — Les bases de Python</a><input aria-label="Toggle navigation of 1. Partie 1 — Les bases de Python" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html">1.1. 1.1 Environnement de travail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html#bienvenue-au-cesag-python">1.2. =================================
+Bienvenue au CESAG — Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">1.3. Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html">1.4. 1.2 Variables et types de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#bulletin-de-notes-cesag">1.5. ========================================
+BULLETIN DE NOTES — CESAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#moyenne-14-40-20-72-0-note-max-18-00-note-min-11-50">1.6. Moyenne   :  14.40 / 20  (72.0%)
+Note max  :  18.00
+Note min  :  11.50</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#mention-bien">1.7. Mention   : Bien</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-structures-donnees.html">1.8. 1.3 Structures de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-conditions.html">1.9. 1.4 Structures conditionnelles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-boucles.html">1.10. 1.5 Boucles et itérations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-fonctions.html">1.11. 1.6 Fonctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-erreurs.html">1.12. 1.7 Gestion des erreurs</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">1.13. 1.8 Modules et bibliothèque standard</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔷 Partie 2 — Programmation Orientée Objet</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../partie2-poo/index.html">1. Partie 2 — Programmation Orientée Objet</a><input aria-label="Toggle navigation of 1. Partie 2 — Programmation Orientée Objet" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/09-env-virtuels.html">1.1. 2.1 Environnements virtuels et pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/10-classes.html">1.2. 2.2 Classes et objets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/11-heritage.html">1.3. 2.3 Héritage et polymorphisme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/12-bibliotheques.html">1.4. 2.4 Bibliothèques tierces — pandas</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/partie1-bases/08-modules.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="modules-et-bibliotheque-standard">
+<h1><span class="section-number">1.13. </span>1.8 Modules et bibliothèque standard<a class="headerlink" href="#modules-et-bibliotheque-standard" title="Lien vers cette rubrique">¶</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">Objectifs de cette leçon</p>
+<p>À la fin de cette leçon, tu sauras :</p>
+<ul class="simple">
+<li><p>Importer et utiliser les modules de la bibliothèque standard</p></li>
+<li><p>Utiliser <code class="docutils literal notranslate"><span class="pre">math</span></code>, <code class="docutils literal notranslate"><span class="pre">random</span></code>, <code class="docutils literal notranslate"><span class="pre">os</span></code>, <code class="docutils literal notranslate"><span class="pre">datetime</span></code> et <code class="docutils literal notranslate"><span class="pre">json</span></code></p></li>
+<li><p>Créer tes propres modules et les importer</p></li>
+<li><p>Comprendre la portée des modules et l’espace de noms</p></li>
+</ul>
+</div>
+<hr class="docutils" />
+<section id="importer-un-module">
+<h2><span class="section-number">1.13.1. </span>1.8.1 Importer un module<a class="headerlink" href="#importer-un-module" title="Lien vers cette rubrique">¶</a></h2>
+<p>Un <strong>module</strong> est un fichier Python contenant des fonctions, des classes et des variables réutilisables.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Importer tout le module</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>         <span class="c1"># 3.141592653589793</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>   <span class="c1"># 4.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">3.7</span><span class="p">))</span> <span class="c1"># 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">3.2</span><span class="p">))</span>  <span class="c1"># 4</span>
+
+<span class="c1"># Importer des éléments spécifiques</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n">floor</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">))</span>   <span class="c1"># 5.0  ← plus besoin d&#39;écrire math.sqrt</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pi</span><span class="p">)</span>         <span class="c1"># 3.141592653589793</span>
+
+<span class="c1"># Importer avec un alias</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">m</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>  <span class="c1"># 2.0  ← logarithme base 10</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">factorial</span> <span class="k">as</span> <span class="n">fact</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fact</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>   <span class="c1"># 720</span>
+
+<span class="c1"># Importer tout (⚠️ déconseillé en production)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>   <span class="c1"># importe sqrt, pi, sin, cos, etc.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>   <span class="c1"># 1.0</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="le-module-math">
+<h2><span class="section-number">1.13.2. </span>1.8.2 Le module <code class="docutils literal notranslate"><span class="pre">math</span></code><a class="headerlink" href="#le-module-math" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="c1"># Constantes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>     <span class="c1"># 3.14159...</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">e</span><span class="p">)</span>      <span class="c1"># 2.71828... (nombre d&#39;Euler)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>    <span class="c1"># infini</span>
+
+<span class="c1"># Fonctions de base</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">144</span><span class="p">))</span>     <span class="c1"># 12.0  — racine carrée</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>    <span class="c1"># 1024.0 — puissance (retourne float)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">))</span>       <span class="c1"># AttributeError → utiliser abs() built-in</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">))</span>             <span class="c1"># 7</span>
+
+<span class="c1"># Arrondi</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">4.9</span><span class="p">))</span>    <span class="c1"># 4   — arrondi vers le bas</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">4.1</span><span class="p">))</span>     <span class="c1"># 5   — arrondi vers le haut</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mf">4.567</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>    <span class="c1"># 4.57 — arrondi standard</span>
+
+<span class="c1"># Logarithmes et exponentielles</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>  <span class="c1"># 2.0  — log base 10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">e</span><span class="p">))</span>   <span class="c1"># 1.0  — log naturel (base e)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>         <span class="c1"># 2.718...</span>
+
+<span class="c1"># Trigonométrie (en radians)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>    <span class="c1"># 1.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>               <span class="c1"># 1.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span>     <span class="c1"># 180.0 — radians → degrés</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">90</span><span class="p">))</span>          <span class="c1"># 1.5707... — degrés → radians</span>
+
+<span class="c1"># Application : calcul de l&#39;hypoténuse</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span>
+<span class="n">hypotenuse</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">b</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hypoténuse : </span><span class="si">{</span><span class="n">hypotenuse</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># 5.0</span>
+<span class="c1"># Plus élégant :</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>  <span class="c1"># 5.0</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="le-module-random">
+<h2><span class="section-number">1.13.3. </span>1.8.3 Le module <code class="docutils literal notranslate"><span class="pre">random</span></code><a class="headerlink" href="#le-module-random" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="c1"># Nombre flottant aléatoire entre 0 et 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">())</span>            <span class="c1"># ex: 0.7234...</span>
+
+<span class="c1"># Entier aléatoire entre a et b (inclus)</span>
+<span class="n">note_aleatoire</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Note aléatoire : </span><span class="si">{</span><span class="n">note_aleatoire</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Flottant entre a et b</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">))</span> <span class="c1"># ex: 14.73</span>
+
+<span class="c1"># Choisir un élément aléatoire dans une liste</span>
+<span class="n">villes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Dakar&quot;</span><span class="p">,</span> <span class="s2">&quot;Thiès&quot;</span><span class="p">,</span> <span class="s2">&quot;Kaolack&quot;</span><span class="p">,</span> <span class="s2">&quot;Saint-Louis&quot;</span><span class="p">,</span> <span class="s2">&quot;Ziguinchor&quot;</span><span class="p">]</span>
+<span class="n">ville_choisie</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">villes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ville choisie : </span><span class="si">{</span><span class="n">ville_choisie</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Mélanger une liste (modification en place)</span>
+<span class="n">etudiants</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Omar&quot;</span><span class="p">,</span> <span class="s2">&quot;Aïssatou&quot;</span><span class="p">]</span>
+<span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">etudiants</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ordre aléatoire : </span><span class="si">{</span><span class="n">etudiants</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Sélectionner n éléments aléatoires (sans répétition)</span>
+<span class="n">echantillon</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">etudiants</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;2 étudiants sélectionnés : </span><span class="si">{</span><span class="n">echantillon</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Fixer la graine (pour des résultats reproductibles — utile en tests)</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>   <span class="c1"># toujours 63 avec seed=42</span>
+
+<span class="c1"># Application : générer des notes de test</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generer_notes</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">min_note</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">max_note</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Génère n notes aléatoires réalistes.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">min_note</span><span class="p">,</span> <span class="n">max_note</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+
+<span class="n">notes_fictives</span> <span class="o">=</span> <span class="n">generer_notes</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Notes générées : </span><span class="si">{</span><span class="n">notes_fictives</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Moyenne : </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">notes_fictives</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">notes_fictives</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="le-module-os">
+<h2><span class="section-number">1.13.4. </span>1.8.4 Le module <code class="docutils literal notranslate"><span class="pre">os</span></code><a class="headerlink" href="#le-module-os" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="c1"># Répertoire courant</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">())</span>   <span class="c1"># /home/amadou/cours-python</span>
+
+<span class="c1"># Lister les fichiers d&#39;un dossier</span>
+<span class="n">fichiers</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>   <span class="c1"># &quot;.&quot; = dossier courant</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fichiers</span><span class="p">)</span>
+
+<span class="c1"># Vérifier si un fichier / dossier existe</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">&quot;notes.txt&quot;</span><span class="p">))</span>      <span class="c1"># True ou False</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="s2">&quot;notes.txt&quot;</span><span class="p">))</span>      <span class="c1"># True si c&#39;est un fichier</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="s2">&quot;cours-python&quot;</span><span class="p">))</span>    <span class="c1"># True si c&#39;est un dossier</span>
+
+<span class="c1"># Créer un dossier</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">&quot;resultats&quot;</span><span class="p">):</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">&quot;resultats&quot;</span><span class="p">)</span>   <span class="c1"># crée le dossier (et les parents)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Dossier &#39;resultats&#39; créé&quot;</span><span class="p">)</span>
+
+<span class="c1"># Manipuler les chemins (portable Windows/macOS/Linux)</span>
+<span class="n">dossier</span> <span class="o">=</span> <span class="s2">&quot;cours-python&quot;</span>
+<span class="n">fichier</span> <span class="o">=</span> <span class="s2">&quot;notes.txt&quot;</span>
+<span class="n">chemin_complet</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dossier</span><span class="p">,</span> <span class="n">fichier</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chemin_complet</span><span class="p">)</span>   <span class="c1"># cours-python/notes.txt  (ou cours-python\notes.txt sur Windows)</span>
+
+<span class="c1"># Séparateur de chemin</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span>      <span class="c1"># / sur Linux/Mac, \ sur Windows</span>
+
+<span class="c1"># Variables d&#39;environnement</span>
+<span class="n">utilisateur</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;USER&quot;</span><span class="p">,</span> <span class="s2">&quot;inconnu&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Utilisateur : </span><span class="si">{</span><span class="n">utilisateur</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Nom du fichier sans le chemin</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="s2">&quot;/home/amadou/notes.txt&quot;</span><span class="p">))</span>   <span class="c1"># notes.txt</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="s2">&quot;/home/amadou/notes.txt&quot;</span><span class="p">))</span>    <span class="c1"># /home/amadou</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="s2">&quot;notes.txt&quot;</span><span class="p">))</span>                 <span class="c1"># (&#39;notes&#39;, &#39;.txt&#39;)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="le-module-datetime">
+<h2><span class="section-number">1.13.5. </span>1.8.5 Le module <code class="docutils literal notranslate"><span class="pre">datetime</span></code><a class="headerlink" href="#le-module-datetime" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="c1"># Date et heure actuelles</span>
+<span class="n">maintenant</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">maintenant</span><span class="p">)</span>                <span class="c1"># 2025-09-15 14:32:45.123456</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">maintenant</span><span class="o">.</span><span class="n">year</span><span class="p">)</span>           <span class="c1"># 2025</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">maintenant</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>          <span class="c1"># 9</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">maintenant</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>            <span class="c1"># 15</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">maintenant</span><span class="o">.</span><span class="n">hour</span><span class="p">)</span>           <span class="c1"># 14</span>
+
+<span class="c1"># Créer une date spécifique</span>
+<span class="n">rentree</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rentree</span><span class="p">)</span>                   <span class="c1"># 2025-10-01</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rentree</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%d</span><span class="s2">/%m/%Y&quot;</span><span class="p">))</span>  <span class="c1"># 01/10/2025</span>
+
+<span class="c1"># Formater une date</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">maintenant</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%A </span><span class="si">%d</span><span class="s2"> %B %Y à %H:%M&quot;</span><span class="p">))</span>  <span class="c1"># Monday 15 September 2025 à 14:32</span>
+
+<span class="c1"># Calculer une différence de dates</span>
+<span class="n">exam_final</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+<span class="n">aujourd_hui</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+<span class="n">jours_restants</span> <span class="o">=</span> <span class="p">(</span><span class="n">exam_final</span> <span class="o">-</span> <span class="n">aujourd_hui</span><span class="p">)</span><span class="o">.</span><span class="n">days</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Jours avant l&#39;examen final : </span><span class="si">{</span><span class="n">jours_restants</span><span class="si">}</span><span class="s2"> jours&quot;</span><span class="p">)</span>
+
+<span class="c1"># Ajouter / soustraire des durées</span>
+<span class="n">dans_30_jours</span> <span class="o">=</span> <span class="n">aujourd_hui</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">il_y_a_1_semaine</span> <span class="o">=</span> <span class="n">aujourd_hui</span> <span class="o">-</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dans 30 jours : </span><span class="si">{</span><span class="n">dans_30_jours</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Il y a 1 semaine : </span><span class="si">{</span><span class="n">il_y_a_1_semaine</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Application : calculer l&#39;âge</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">calculer_age</span><span class="p">(</span><span class="n">date_naissance_str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calcule l&#39;âge à partir d&#39;une date au format &#39;YYYY-MM-DD&#39;.&quot;&quot;&quot;</span>
+    <span class="n">naissance</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">date_naissance_str</span><span class="p">,</span> <span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
+    <span class="n">aujourd_hui</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+    <span class="n">age</span> <span class="o">=</span> <span class="n">aujourd_hui</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="n">naissance</span><span class="o">.</span><span class="n">year</span>
+    <span class="c1"># Ajuster si l&#39;anniversaire n&#39;est pas encore passé</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">aujourd_hui</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">aujourd_hui</span><span class="o">.</span><span class="n">day</span><span class="p">)</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">naissance</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">naissance</span><span class="o">.</span><span class="n">day</span><span class="p">):</span>
+        <span class="n">age</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">age</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">calculer_age</span><span class="p">(</span><span class="s2">&quot;2004-05-20&quot;</span><span class="p">))</span>   <span class="c1"># âge calculé dynamiquement</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="le-module-json">
+<h2><span class="section-number">1.13.6. </span>1.8.6 Le module <code class="docutils literal notranslate"><span class="pre">json</span></code><a class="headerlink" href="#le-module-json" title="Lien vers cette rubrique">¶</a></h2>
+<p>JSON (JavaScript Object Notation) est le format standard d’échange de données sur le Web.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="c1"># Python → JSON (sérialisation)</span>
+<span class="n">etudiant</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Amadou&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;nom&quot;</span><span class="p">:</span> <span class="s2">&quot;Diallo&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;age&quot;</span><span class="p">:</span> <span class="mi">21</span><span class="p">,</span>
+    <span class="s2">&quot;notes&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">],</span>
+    <span class="s2">&quot;actif&quot;</span><span class="p">:</span> <span class="kc">True</span>
+<span class="p">}</span>
+
+<span class="c1"># Convertir en chaîne JSON</span>
+<span class="n">json_str</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">etudiant</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json_str</span><span class="p">)</span>
+<span class="c1"># {&quot;prenom&quot;: &quot;Amadou&quot;, &quot;nom&quot;: &quot;Diallo&quot;, &quot;age&quot;: 21, &quot;notes&quot;: [14.5, 16.0, 18.0], &quot;actif&quot;: true}</span>
+
+<span class="c1"># Avec indentation pour la lisibilité</span>
+<span class="n">json_joli</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">etudiant</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json_joli</span><span class="p">)</span>
+
+<span class="c1"># JSON → Python (désérialisation)</span>
+<span class="n">json_texte</span> <span class="o">=</span> <span class="s1">&#39;{&quot;prenom&quot;: &quot;Fatou&quot;, &quot;note&quot;: 18.0, &quot;admis&quot;: true}&#39;</span>
+<span class="n">donnees</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">json_texte</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">donnees</span><span class="p">[</span><span class="s2">&quot;prenom&quot;</span><span class="p">])</span>   <span class="c1"># Fatou</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">donnees</span><span class="p">))</span>       <span class="c1"># &lt;class &#39;dict&#39;&gt;</span>
+
+<span class="c1"># Écrire dans un fichier JSON</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;etudiants.json&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">etudiant</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✅ Fichier JSON créé&quot;</span><span class="p">)</span>
+
+<span class="c1"># Lire depuis un fichier JSON</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;etudiants.json&quot;</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">donnees_lues</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Lu : </span><span class="si">{</span><span class="n">donnees_lues</span><span class="p">[</span><span class="s1">&#39;prenom&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">donnees_lues</span><span class="p">[</span><span class="s1">&#39;nom&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="creer-ses-propres-modules">
+<h2><span class="section-number">1.13.7. </span>1.8.7 Créer ses propres modules<a class="headerlink" href="#creer-ses-propres-modules" title="Lien vers cette rubrique">¶</a></h2>
+<p>Tout fichier Python est un module importable !</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fichier : cesag_utils.py</span>
+<span class="sd">&quot;&quot;&quot;Module utilitaire pour la gestion académique CESAG.&quot;&quot;&quot;</span>
+
+<span class="n">ETABLISSEMENT</span> <span class="o">=</span> <span class="s2">&quot;CESAG&quot;</span>
+<span class="n">ANNEE_ACADEMIQUE</span> <span class="o">=</span> <span class="s2">&quot;2025-2026&quot;</span>
+<span class="n">FILIERE_L1</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;MIAGE&quot;</span><span class="p">,</span> <span class="s2">&quot;TBFA&quot;</span><span class="p">,</span> <span class="s2">&quot;MBA&quot;</span><span class="p">,</span> <span class="s2">&quot;DTS&quot;</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculer_mention</span><span class="p">(</span><span class="n">note</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retourne la mention pour une note/20.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">note</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span> <span class="k">return</span> <span class="s2">&quot;Très Honorable&quot;</span>
+    <span class="k">elif</span> <span class="n">note</span> <span class="o">&gt;=</span> <span class="mi">16</span><span class="p">:</span> <span class="k">return</span> <span class="s2">&quot;Honorable&quot;</span>
+    <span class="k">elif</span> <span class="n">note</span> <span class="o">&gt;=</span> <span class="mi">14</span><span class="p">:</span> <span class="k">return</span> <span class="s2">&quot;Bien&quot;</span>
+    <span class="k">elif</span> <span class="n">note</span> <span class="o">&gt;=</span> <span class="mi">12</span><span class="p">:</span> <span class="k">return</span> <span class="s2">&quot;Assez Bien&quot;</span>
+    <span class="k">elif</span> <span class="n">note</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span> <span class="k">return</span> <span class="s2">&quot;Passable&quot;</span>
+    <span class="k">else</span><span class="p">:</span> <span class="k">return</span> <span class="s2">&quot;Insuffisant&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">formater_note</span><span class="p">(</span><span class="n">note</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retourne une note formatée avec sa mention.&quot;&quot;&quot;</span>
+    <span class="n">mention</span> <span class="o">=</span> <span class="n">calculer_mention</span><span class="p">(</span><span class="n">note</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">note</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">/20 — </span><span class="si">{</span><span class="n">mention</span><span class="si">}</span><span class="s2">&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculer_moyenne</span><span class="p">(</span><span class="n">notes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calcule la moyenne d&#39;une liste de notes.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">notes</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fichier : main.py (dans le MÊME dossier que cesag_utils.py)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cesag_utils</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">cesag_utils</span><span class="o">.</span><span class="n">ETABLISSEMENT</span><span class="p">)</span>   <span class="c1"># CESAG</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cesag_utils</span><span class="o">.</span><span class="n">calculer_mention</span><span class="p">(</span><span class="mf">16.5</span><span class="p">))</span>   <span class="c1"># Honorable</span>
+
+<span class="c1"># Ou import sélectif</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cesag_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculer_moyenne</span><span class="p">,</span> <span class="n">formater_note</span>
+
+<span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">]</span>
+<span class="n">moy</span> <span class="o">=</span> <span class="n">calculer_moyenne</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">formater_note</span><span class="p">(</span><span class="n">moy</span><span class="p">))</span>   <span class="c1"># 15.25/20 — Bien</span>
+</pre></div>
+</div>
+<section id="la-variable-name">
+<h3><span class="section-number">1.13.7.1. </span>La variable <code class="docutils literal notranslate"><span class="pre">__name__</span></code><a class="headerlink" href="#la-variable-name" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dans cesag_utils.py :</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculer_mention</span><span class="p">(</span><span class="n">note</span><span class="p">):</span>
+    <span class="c1"># ...</span>
+    <span class="k">pass</span>
+
+<span class="c1"># Ce bloc ne s&#39;exécute QUE si on lance directement ce fichier</span>
+<span class="c1"># Il ne s&#39;exécute PAS si le module est importé</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="c1"># Tests du module</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Test de calculer_mention :&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">calculer_mention</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>    <span class="c1"># Honorable</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">calculer_mention</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>     <span class="c1"># Insuffisant</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tests passés ✅&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="resume-de-la-lecon">
+<h2><span class="section-number">1.13.8. </span>Résumé de la leçon<a class="headerlink" href="#resume-de-la-lecon" title="Lien vers cette rubrique">¶</a></h2>
+<div class="tip admonition">
+<p class="admonition-title">Ce qu’il faut retenir</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Importer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">module</span>                    <span class="c1"># accès avec module.fonction()</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">module</span><span class="w"> </span><span class="kn">import</span> <span class="n">fonction</span>      <span class="c1"># accès direct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">module</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">alias</span>           <span class="c1"># accès avec alias.fonction()</span>
+
+<span class="c1"># Modules standards essentiels</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>      <span class="c1"># sqrt, pi, floor, ceil, log, sin...</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>    <span class="c1"># randint, choice, shuffle, sample, seed</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>        <span class="c1"># getcwd, listdir, path.exists, makedirs, path.join</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>  <span class="c1"># datetime, date, timedelta</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>      <span class="c1"># dumps, loads, dump, load</span>
+
+<span class="c1"># Créer son propre module</span>
+<span class="c1"># → écrire un fichier .py dans le même dossier</span>
+<span class="c1"># → importer comme n&#39;importe quel module</span>
+
+<span class="c1"># if __name__ == &quot;__main__&quot;: → code de test isolé</span>
+</pre></div>
+</div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+---
+
+## TP 8 — Gestionnaire de données JSON
+
+```{admonition} Exercice à faire en TD (45 minutes)
+:class: warning
+
+### Objectif
+Créer un gestionnaire de promotions CESAG avec persistance des données en JSON.
+
+### Consignes
+
+Crée `gestionnaire_cesag.py` qui :
+
+**1. Structure de données (4 pts)**
+Le fichier JSON a cette structure :
+```json
+{
+  &quot;promotion&quot;: &quot;L1 MIAGE 2025-2026&quot;,
+  &quot;etudiants&quot;: [
+    {
+      &quot;matricule&quot;: &quot;CES001&quot;,
+      &quot;prenom&quot;: &quot;Amadou&quot;,
+      &quot;nom&quot;: &quot;Diallo&quot;,
+      &quot;notes&quot;: {&quot;maths&quot;: 16, &quot;info&quot;: 18, &quot;gestion&quot;: 14, &quot;anglais&quot;: 12}
+    }
+  ]
+}
+</pre></div>
+</div>
+<p><strong>2. Fonctions de gestion (8 pts)</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">charger_donnees</span><span class="p">(</span><span class="n">fichier</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Charge le fichier JSON ou retourne une structure vide.&quot;&quot;&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sauvegarder_donnees</span><span class="p">(</span><span class="n">fichier</span><span class="p">,</span> <span class="n">donnees</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Sauvegarde les données dans le fichier JSON.&quot;&quot;&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ajouter_etudiant</span><span class="p">(</span><span class="n">donnees</span><span class="p">,</span> <span class="n">matricule</span><span class="p">,</span> <span class="n">prenom</span><span class="p">,</span> <span class="n">nom</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ajoute un étudiant si le matricule n&#39;existe pas déjà.&quot;&quot;&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ajouter_note</span><span class="p">(</span><span class="n">donnees</span><span class="p">,</span> <span class="n">matricule</span><span class="p">,</span> <span class="n">matiere</span><span class="p">,</span> <span class="n">note</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Ajoute ou met à jour une note pour un étudiant.&quot;&quot;&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">afficher_bilan</span><span class="p">(</span><span class="n">donnees</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Affiche le bilan de toute la promotion avec stats.&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>3. Menu interactif (8 pts)</strong>
+Crée un menu avec les options :</p>
+<ol class="arabic simple">
+<li><p>Afficher tous les étudiants</p></li>
+<li><p>Ajouter un étudiant</p></li>
+<li><p>Saisir des notes</p></li>
+<li><p>Afficher le bilan complet</p></li>
+<li><p>Exporter un rapport (fichier texte avec la date du jour)</p></li>
+<li><p>Quitter (les données sont automatiquement sauvegardées)</p></li>
+</ol>
+<section id="bonus">
+<h3><span class="section-number">1.13.8.1. </span>Bonus<a class="headerlink" href="#bonus" title="Lien vers cette rubrique">¶</a></h3>
+<p>Utiliser <code class="docutils literal notranslate"><span class="pre">datetime</span></code> pour horodater chaque ajout et afficher les étudiants inscrits depuis moins de 30 jours avec un badge « Nouveau ».</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../partie2-poo/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title"><span class="section-number">1. </span>Partie 2 — Programmation Orientée Objet</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="07-erreurs.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title"><span class="section-number">1.12. </span>1.7 Gestion des erreurs</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, CESAG — Dakar
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">1.13. 1.8 Modules et bibliothèque standard</a><ul>
+<li><a class="reference internal" href="#importer-un-module">1.13.1. 1.8.1 Importer un module</a></li>
+<li><a class="reference internal" href="#le-module-math">1.13.2. 1.8.2 Le module <code class="docutils literal notranslate"><span class="pre">math</span></code></a></li>
+<li><a class="reference internal" href="#le-module-random">1.13.3. 1.8.3 Le module <code class="docutils literal notranslate"><span class="pre">random</span></code></a></li>
+<li><a class="reference internal" href="#le-module-os">1.13.4. 1.8.4 Le module <code class="docutils literal notranslate"><span class="pre">os</span></code></a></li>
+<li><a class="reference internal" href="#le-module-datetime">1.13.5. 1.8.5 Le module <code class="docutils literal notranslate"><span class="pre">datetime</span></code></a></li>
+<li><a class="reference internal" href="#le-module-json">1.13.6. 1.8.6 Le module <code class="docutils literal notranslate"><span class="pre">json</span></code></a></li>
+<li><a class="reference internal" href="#creer-ses-propres-modules">1.13.7. 1.8.7 Créer ses propres modules</a><ul>
+<li><a class="reference internal" href="#la-variable-name">1.13.7.1. La variable <code class="docutils literal notranslate"><span class="pre">__name__</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#resume-de-la-lecon">1.13.8. Résumé de la leçon</a><ul>
+<li><a class="reference internal" href="#bonus">1.13.8.1. Bonus</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=e2745ff1"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/translations.js?v=041d0952"></script>
+    </body>
+</html>

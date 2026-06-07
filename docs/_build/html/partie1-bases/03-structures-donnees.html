@@ -1,0 +1,823 @@
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Recherche" href="../search.html"><link rel="next" title="1.9. 1.4 Structures conditionnelles" href="04-conditions.html"><link rel="prev" title="1.4. 1.2 Variables et types de données" href="02-variables.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>1.8. 1.3 Structures de données - Cours Python — CESAG L1 MIAGE</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e75ff66a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #1A7A2A;
+  --color-brand-content: #1A7A2A;
+  --color-sidebar-background: #f4f9f4;
+  --color-sidebar-background-border: #c8dfc8;
+  --color-sidebar-caption-text: #1A7A2A;
+  --color-sidebar-link-text: #2c2c2c;
+  --color-sidebar-link-text--top-level: #111111;
+  --color-sidebar-item-background--hover: #dceede;
+  --color-sidebar-item-background--current: #E8420A;
+  --color-sidebar-item-expander-background: transparent;
+  --color-sidebar-item-expander-background--hover: #dceede;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f7faf7;
+  --color-background-border: #dde8dd;
+  --color-foreground-primary: #1c1c1c;
+  --color-foreground-secondary: #444444;
+  --color-foreground-muted: #666666;
+  --color-code-background: #f4f8f4;
+  --color-code-foreground: #1c2e1c;
+  --color-link: #1A7A2A;
+  --color-link--hover: #E8420A;
+  --color-link-underline: transparent;
+  --color-link-underline--hover: #E8420A;
+  --color-highlighted-background: #fff5ef;
+  --color-highlighted-text: #2e1a10;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Cours Python — CESAG L1 MIAGE</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Cours Python — CESAG L1 MIAGE</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">📋 Plan du cours</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plan-du-cours.html">Plan détaillé du cours</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🐍 Partie 1 — Les bases de Python</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">1. Partie 1 — Les bases de Python</a><input aria-label="Toggle navigation of 1. Partie 1 — Les bases de Python" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html">1.1. 1.1 Environnement de travail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html#bienvenue-au-cesag-python">1.2. =================================
+Bienvenue au CESAG — Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01-environnement.html#nom-ton-prenom-et-nom-filiere-l1-miage-ville-dakar-senegal">1.3. Nom    : [Ton prénom et nom]
+Filière: L1 MIAGE
+Ville  : Dakar, Sénégal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html">1.4. 1.2 Variables et types de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#bulletin-de-notes-cesag">1.5. ========================================
+BULLETIN DE NOTES — CESAG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#moyenne-14-40-20-72-0-note-max-18-00-note-min-11-50">1.6. Moyenne   :  14.40 / 20  (72.0%)
+Note max  :  18.00
+Note min  :  11.50</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-variables.html#mention-bien">1.7. Mention   : Bien</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">1.8. 1.3 Structures de données</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-conditions.html">1.9. 1.4 Structures conditionnelles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-boucles.html">1.10. 1.5 Boucles et itérations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-fonctions.html">1.11. 1.6 Fonctions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07-erreurs.html">1.12. 1.7 Gestion des erreurs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08-modules.html">1.13. 1.8 Modules et bibliothèque standard</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">🔷 Partie 2 — Programmation Orientée Objet</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../partie2-poo/index.html">1. Partie 2 — Programmation Orientée Objet</a><input aria-label="Toggle navigation of 1. Partie 2 — Programmation Orientée Objet" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/09-env-virtuels.html">1.1. 2.1 Environnements virtuels et pip</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/10-classes.html">1.2. 2.2 Classes et objets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/11-heritage.html">1.3. 2.3 Héritage et polymorphisme</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../partie2-poo/12-bibliotheques.html">1.4. 2.4 Bibliothèques tierces — pandas</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/partie1-bases/03-structures-donnees.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="structures-de-donnees">
+<h1><span class="section-number">1.8. </span>1.3 Structures de données<a class="headerlink" href="#structures-de-donnees" title="Lien vers cette rubrique">¶</a></h1>
+<div class="tip admonition">
+<p class="admonition-title">Objectifs de cette leçon</p>
+<p>À la fin de cette leçon, tu sauras :</p>
+<ul class="simple">
+<li><p>Créer et manipuler des listes, tuples, dictionnaires et ensembles</p></li>
+<li><p>Choisir la bonne structure selon la situation</p></li>
+<li><p>Utiliser le slicing pour extraire des sous-séquences</p></li>
+<li><p>Itérer sur les différentes structures de données</p></li>
+</ul>
+</div>
+<hr class="docutils" />
+<section id="les-listes-list">
+<h2><span class="section-number">1.8.1. </span>1.3.1 Les listes <code class="docutils literal notranslate"><span class="pre">list</span></code><a class="headerlink" href="#les-listes-list" title="Lien vers cette rubrique">¶</a></h2>
+<p>Une liste est une <strong>collection ordonnée et modifiable</strong> d’éléments. C’est la structure la plus utilisée en Python.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Créer une liste</span>
+<span class="n">etudiants</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Omar&quot;</span><span class="p">,</span> <span class="s2">&quot;Aïssatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Ibrahima&quot;</span><span class="p">]</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">11.0</span><span class="p">]</span>
+<span class="n">mixte</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Python&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>  <span class="c1"># une liste peut contenir n&#39;importe quoi</span>
+
+<span class="c1"># Liste vide</span>
+<span class="n">liste_vide</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">aussi_vide</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiants</span><span class="p">)</span>        <span class="c1"># [&#39;Amadou&#39;, &#39;Fatou&#39;, &#39;Omar&#39;, &#39;Aïssatou&#39;, &#39;Ibrahima&#39;]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">etudiants</span><span class="p">))</span>   <span class="c1"># 5  ← nombre d&#39;éléments</span>
+</pre></div>
+</div>
+<section id="acces-aux-elements-index">
+<h3><span class="section-number">1.8.1.1. </span>Accès aux éléments — index<a class="headerlink" href="#acces-aux-elements-index" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">etudiants</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Omar&quot;</span><span class="p">,</span> <span class="s2">&quot;Aïssatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Ibrahima&quot;</span><span class="p">]</span>
+<span class="c1">#  index :      0         1       2         3           4</span>
+<span class="c1"># index négatif: -5      -4      -3        -2          -1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiants</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>    <span class="c1"># Amadou   ← premier élément (index 0 !)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiants</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>    <span class="c1"># Omar</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiants</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>   <span class="c1"># Ibrahima ← dernier élément</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiants</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>   <span class="c1"># Aïssatou</span>
+
+<span class="c1"># Modifier un élément</span>
+<span class="n">etudiants</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Fatoumata&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiants</span><span class="p">)</span>  <span class="c1"># [&#39;Amadou&#39;, &#39;Fatoumata&#39;, &#39;Omar&#39;, &#39;Aïssatou&#39;, &#39;Ibrahima&#39;]</span>
+</pre></div>
+</div>
+</section>
+<section id="verifier-si-un-element-est-dans-la-liste">
+<h3><span class="section-number">1.8.1.2. </span>Vérifier si un élément est dans la liste<a class="headerlink" href="#verifier-si-un-element-est-dans-la-liste" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">etudiants</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Omar&quot;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Omar&quot;</span> <span class="ow">in</span> <span class="n">etudiants</span><span class="p">)</span>       <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Moussa&quot;</span> <span class="ow">in</span> <span class="n">etudiants</span><span class="p">)</span>     <span class="c1"># False</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Moussa&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">etudiants</span><span class="p">)</span> <span class="c1"># True</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="methodes-des-listes">
+<h2><span class="section-number">1.8.2. </span>1.3.2 Méthodes des listes<a class="headerlink" href="#methodes-des-listes" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">]</span>
+
+<span class="c1"># Ajouter à la fin</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">18.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>   <span class="c1"># [14.5, 16.0, 12.5, 18.0]</span>
+
+<span class="c1"># Insérer à un index précis</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">15.5</span><span class="p">)</span>   <span class="c1"># insérer 15.5 à l&#39;index 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>   <span class="c1"># [14.5, 15.5, 16.0, 12.5, 18.0]</span>
+
+<span class="c1"># Supprimer par valeur</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mf">12.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>   <span class="c1"># [14.5, 15.5, 16.0, 18.0]</span>
+
+<span class="c1"># Supprimer par index (et récupérer la valeur)</span>
+<span class="n">note_supprimee</span> <span class="o">=</span> <span class="n">notes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>   <span class="c1"># supprime l&#39;index 0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">note_supprimee</span><span class="p">)</span>   <span class="c1"># 14.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>            <span class="c1"># [15.5, 16.0, 18.0]</span>
+
+<span class="c1"># Supprimer le dernier élément</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>     <span class="c1"># sans argument → supprime le dernier</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>    <span class="c1"># [15.5, 16.0]</span>
+
+<span class="c1"># Trier</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">]</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>              <span class="c1"># tri croissant (modifie la liste)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>              <span class="c1"># [9.0, 12.5, 14.5, 16.0, 18.0]</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># tri décroissant</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>              <span class="c1"># [18.0, 16.0, 14.5, 12.5, 9.0]</span>
+
+<span class="c1"># Trier sans modifier (retourne une nouvelle liste)</span>
+<span class="n">notes_originales</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">]</span>
+<span class="n">notes_triees</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">notes_originales</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes_originales</span><span class="p">)</span>   <span class="c1"># [14.5, 9.0, 18.0]  ← inchangé</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes_triees</span><span class="p">)</span>       <span class="c1"># [9.0, 14.5, 18.0]</span>
+
+<span class="c1"># Autres méthodes utiles</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mf">16.0</span><span class="p">))</span>  <span class="c1"># combien de fois 16.0 apparaît</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="mf">14.5</span><span class="p">))</span>  <span class="c1"># index de la valeur 14.5</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>           <span class="c1"># inverser l&#39;ordre</span>
+<span class="n">notes_copy</span> <span class="o">=</span> <span class="n">notes</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="c1"># copie la liste</span>
+<span class="n">notes</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>             <span class="c1"># vide la liste</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="le-slicing-extraire-des-sous-sequences">
+<h2><span class="section-number">1.8.3. </span>1.3.3 Le slicing — extraire des sous-séquences<a class="headerlink" href="#le-slicing-extraire-des-sous-sequences" title="Lien vers cette rubrique">¶</a></h2>
+<p>Le slicing permet d’extraire une <strong>portion</strong> d’une liste (ou d’une chaîne).</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>liste[début:fin:pas]
+       ↑      ↑   ↑
+       |      |   Optionnel : incrément (défaut = 1)
+       |      Index de fin (EXCLU)
+       Index de début (inclus, défaut = 0)
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">notes</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">11.0</span><span class="p">,</span> <span class="mf">15.5</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">]</span>
+<span class="c1">#index :   0     1     2     3     4     5     6</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>    <span class="c1"># [16.0, 12.5, 18.0]  ← index 1, 2, 3 (4 exclu)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>     <span class="c1"># [14.5, 16.0, 12.5]  ← du début à 2 (3 exclu)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">[</span><span class="mi">4</span><span class="p">:])</span>     <span class="c1"># [11.0, 15.5, 9.0]   ← de 4 à la fin</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">[:])</span>      <span class="c1"># copie toute la liste</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>    <span class="c1"># [14.5, 12.5, 11.0, 9.0] ← un sur deux</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>   <span class="c1"># [9.0, 15.5, 11.0, 18.0, 12.5, 16.0, 14.5] ← inversé</span>
+
+<span class="c1"># Même logique sur les chaînes</span>
+<span class="n">mot</span> <span class="o">=</span> <span class="s2">&quot;Programmation&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mot</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>   <span class="c1"># Prog</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mot</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">:])</span>   <span class="c1"># tion</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mot</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># noitammargorP  ← mot à l&#39;envers</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="les-tuples-tuple">
+<h2><span class="section-number">1.8.4. </span>1.3.4 Les tuples <code class="docutils literal notranslate"><span class="pre">tuple</span></code><a class="headerlink" href="#les-tuples-tuple" title="Lien vers cette rubrique">¶</a></h2>
+<p>Un tuple est une <strong>collection ordonnée et immuable</strong> — on ne peut pas le modifier après création.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Créer un tuple (parenthèses ou sans)</span>
+<span class="n">coordonnees_dakar</span> <span class="o">=</span> <span class="p">(</span><span class="mf">14.6928</span><span class="p">,</span> <span class="o">-</span><span class="mf">17.4467</span><span class="p">)</span>  <span class="c1"># latitude, longitude</span>
+<span class="n">couleurs_cesag</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;vert&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">,</span> <span class="s2">&quot;blanc&quot;</span><span class="p">)</span>
+<span class="n">etudiant</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Diallo&quot;</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="s2">&quot;MIAGE&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">coordonnees_dakar</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>   <span class="c1"># 14.6928</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">couleurs_cesag</span><span class="p">))</span>    <span class="c1"># 3</span>
+
+<span class="c1"># ❌ Impossible de modifier</span>
+<span class="c1"># couleurs_cesag[0] = &quot;bleu&quot;  # TypeError: &#39;tuple&#39; object does not support item assignment</span>
+
+<span class="c1"># ✅ Déstructuration (unpacking)</span>
+<span class="n">lat</span><span class="p">,</span> <span class="n">lon</span> <span class="o">=</span> <span class="n">coordonnees_dakar</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Latitude : </span><span class="si">{</span><span class="n">lat</span><span class="si">}</span><span class="s2">, Longitude : </span><span class="si">{</span><span class="n">lon</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">prenom</span><span class="p">,</span> <span class="n">nom</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">filiere</span> <span class="o">=</span> <span class="n">etudiant</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prenom</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">nom</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> ans, </span><span class="si">{</span><span class="n">filiere</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Tuple avec un seul élément (attention à la virgule !)</span>
+<span class="n">pas_un_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">42</span><span class="p">)</span>    <span class="c1"># juste un int entre parenthèses</span>
+<span class="n">un_tuple</span> <span class="o">=</span> <span class="p">(</span><span class="mi">42</span><span class="p">,)</span>       <span class="c1"># un tuple d&#39;un seul élément</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">pas_un_tuple</span><span class="p">))</span>  <span class="c1"># &lt;class &#39;int&#39;&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">un_tuple</span><span class="p">))</span>      <span class="c1"># &lt;class &#39;tuple&#39;&gt;</span>
+</pre></div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Quand utiliser un tuple ?</p>
+<p>Utilise un tuple quand les données <strong>ne doivent pas changer</strong> :</p>
+<ul class="simple">
+<li><p>Coordonnées GPS</p></li>
+<li><p>Jours de la semaine</p></li>
+<li><p>Couleurs d’une charte graphique</p></li>
+<li><p>Valeurs de retour multiples d’une fonction</p></li>
+</ul>
+</div>
+</section>
+<hr class="docutils" />
+<section id="les-dictionnaires-dict">
+<h2><span class="section-number">1.8.5. </span>1.3.5 Les dictionnaires <code class="docutils literal notranslate"><span class="pre">dict</span></code><a class="headerlink" href="#les-dictionnaires-dict" title="Lien vers cette rubrique">¶</a></h2>
+<p>Un dictionnaire stocke des données sous forme de <strong>paires clé → valeur</strong>. C’est parfait pour représenter un objet réel.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Créer un dictionnaire</span>
+<span class="n">etudiant</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;nom&quot;</span><span class="p">:</span> <span class="s2">&quot;Diallo&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;age&quot;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span>
+    <span class="s2">&quot;filiere&quot;</span><span class="p">:</span> <span class="s2">&quot;MIAGE&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;notes&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">],</span>
+    <span class="s2">&quot;inscrit&quot;</span><span class="p">:</span> <span class="kc">True</span>
+<span class="p">}</span>
+
+<span class="c1"># Accéder à une valeur par sa clé</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;prenom&quot;</span><span class="p">])</span>   <span class="c1"># Fatou</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;notes&quot;</span><span class="p">])</span>    <span class="c1"># [14.5, 16.0, 18.0]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;notes&quot;</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="c1"># 16.0  ← accès à un élément de la liste</span>
+
+<span class="c1"># Modifier une valeur</span>
+<span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">21</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">])</span>  <span class="c1"># 21</span>
+
+<span class="c1"># Ajouter une nouvelle paire</span>
+<span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;fatou.diallo@cesag.sn&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">])</span>
+
+<span class="c1"># Supprimer une paire</span>
+<span class="k">del</span> <span class="n">etudiant</span><span class="p">[</span><span class="s2">&quot;inscrit&quot;</span><span class="p">]</span>
+
+<span class="c1"># Accès sécurisé avec get() — évite les erreurs si la clé n&#39;existe pas</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;telephone&quot;</span><span class="p">))</span>          <span class="c1"># None (pas d&#39;erreur)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;telephone&quot;</span><span class="p">,</span> <span class="s2">&quot;N/A&quot;</span><span class="p">))</span>   <span class="c1"># &quot;N/A&quot;  (valeur par défaut)</span>
+
+<span class="c1"># Vérifier si une clé existe</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;prenom&quot;</span> <span class="ow">in</span> <span class="n">etudiant</span><span class="p">)</span>   <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;age&quot;</span> <span class="ow">in</span> <span class="n">etudiant</span><span class="p">)</span>      <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;salaire&quot;</span> <span class="ow">in</span> <span class="n">etudiant</span><span class="p">)</span>  <span class="c1"># False</span>
+</pre></div>
+</div>
+<section id="dictionnaires-imbriques">
+<h3><span class="section-number">1.8.5.1. </span>Dictionnaires imbriqués<a class="headerlink" href="#dictionnaires-imbriques" title="Lien vers cette rubrique">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Un dictionnaire peut contenir d&#39;autres dictionnaires</span>
+<span class="n">promotion</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;etudiant1&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Amadou&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;notes&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;maths&quot;</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">&quot;gestion&quot;</span><span class="p">:</span> <span class="mi">14</span><span class="p">}</span>
+    <span class="p">},</span>
+    <span class="s2">&quot;etudiant2&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Aïssatou&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;notes&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;maths&quot;</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s2">&quot;gestion&quot;</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1"># Accès imbriqué</span>
+<span class="n">note_info_amadou</span> <span class="o">=</span> <span class="n">promotion</span><span class="p">[</span><span class="s2">&quot;etudiant1&quot;</span><span class="p">][</span><span class="s2">&quot;notes&quot;</span><span class="p">][</span><span class="s2">&quot;info&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">note_info_amadou</span><span class="p">)</span>  <span class="c1"># 18</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="methodes-des-dictionnaires">
+<h2><span class="section-number">1.8.6. </span>1.3.6 Méthodes des dictionnaires<a class="headerlink" href="#methodes-des-dictionnaires" title="Lien vers cette rubrique">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">etudiant</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Omar&quot;</span><span class="p">,</span> <span class="s2">&quot;age&quot;</span><span class="p">:</span> <span class="mi">22</span><span class="p">,</span> <span class="s2">&quot;filiere&quot;</span><span class="p">:</span> <span class="s2">&quot;MIAGE&quot;</span><span class="p">}</span>
+
+<span class="c1"># Obtenir toutes les clés</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>    <span class="c1"># dict_keys([&#39;prenom&#39;, &#39;age&#39;, &#39;filiere&#39;])</span>
+
+<span class="c1"># Obtenir toutes les valeurs</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>  <span class="c1"># dict_values([&#39;Omar&#39;, 22, &#39;MIAGE&#39;])</span>
+
+<span class="c1"># Obtenir les paires (clé, valeur)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etudiant</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<span class="c1"># dict_items([(&#39;prenom&#39;, &#39;Omar&#39;), (&#39;age&#39;, 22), (&#39;filiere&#39;, &#39;MIAGE&#39;)])</span>
+
+<span class="c1"># Itérer sur les clés</span>
+<span class="k">for</span> <span class="n">cle</span> <span class="ow">in</span> <span class="n">etudiant</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">cle</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">etudiant</span><span class="p">[</span><span class="n">cle</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Itérer sur les paires</span>
+<span class="k">for</span> <span class="n">cle</span><span class="p">,</span> <span class="n">valeur</span> <span class="ow">in</span> <span class="n">etudiant</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">cle</span><span class="si">}</span><span class="s2"> : </span><span class="si">{</span><span class="n">valeur</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Fusionner deux dictionnaires (Python 3.9+)</span>
+<span class="n">info_base</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Omar&quot;</span><span class="p">,</span> <span class="s2">&quot;age&quot;</span><span class="p">:</span> <span class="mi">22</span><span class="p">}</span>
+<span class="n">info_supp</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;email&quot;</span><span class="p">:</span> <span class="s2">&quot;omar@cesag.sn&quot;</span><span class="p">,</span> <span class="s2">&quot;filiere&quot;</span><span class="p">:</span> <span class="s2">&quot;MIAGE&quot;</span><span class="p">}</span>
+<span class="n">profil_complet</span> <span class="o">=</span> <span class="n">info_base</span> <span class="o">|</span> <span class="n">info_supp</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">profil_complet</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="les-ensembles-set">
+<h2><span class="section-number">1.8.7. </span>1.3.7 Les ensembles <code class="docutils literal notranslate"><span class="pre">set</span></code><a class="headerlink" href="#les-ensembles-set" title="Lien vers cette rubrique">¶</a></h2>
+<p>Un ensemble est une <strong>collection non ordonnée sans doublons</strong>. Parfait pour les opérations ensemblistes (union, intersection…).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Créer un ensemble</span>
+<span class="n">villes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Dakar&quot;</span><span class="p">,</span> <span class="s2">&quot;Thiès&quot;</span><span class="p">,</span> <span class="s2">&quot;Kaolack&quot;</span><span class="p">,</span> <span class="s2">&quot;Ziguinchor&quot;</span><span class="p">}</span>
+<span class="n">autres_villes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Saint-Louis&quot;</span><span class="p">,</span> <span class="s2">&quot;Thiès&quot;</span><span class="p">,</span> <span class="s2">&quot;Touba&quot;</span><span class="p">}</span>
+
+<span class="c1"># Pas de doublons automatiquement</span>
+<span class="n">notes</span> <span class="o">=</span> <span class="p">{</span><span class="mi">14</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">12</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">notes</span><span class="p">)</span>   <span class="c1"># {16, 18, 12, 14}  ← l&#39;ordre n&#39;est pas garanti</span>
+
+<span class="c1"># Ajouter / supprimer</span>
+<span class="n">villes</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;Touba&quot;</span><span class="p">)</span>
+<span class="n">villes</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="s2">&quot;Kaolack&quot;</span><span class="p">)</span>   <span class="c1"># ne lève pas d&#39;erreur si absent</span>
+<span class="n">villes</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">&quot;Thiès&quot;</span><span class="p">)</span>      <span class="c1"># lève KeyError si absent</span>
+
+<span class="c1"># Opérations ensemblistes</span>
+<span class="n">cours_s1</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Maths&quot;</span><span class="p">,</span> <span class="s2">&quot;Info&quot;</span><span class="p">,</span> <span class="s2">&quot;Gestion&quot;</span><span class="p">,</span> <span class="s2">&quot;Anglais&quot;</span><span class="p">}</span>
+<span class="n">cours_s2</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Info&quot;</span><span class="p">,</span> <span class="s2">&quot;Statistiques&quot;</span><span class="p">,</span> <span class="s2">&quot;Gestion&quot;</span><span class="p">,</span> <span class="s2">&quot;Droit&quot;</span><span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">cours_s1</span> <span class="o">&amp;</span> <span class="n">cours_s2</span><span class="p">)</span>   <span class="c1"># {&#39;Info&#39;, &#39;Gestion&#39;}          ← intersection</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cours_s1</span> <span class="o">|</span> <span class="n">cours_s2</span><span class="p">)</span>   <span class="c1"># union de tous les cours</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cours_s1</span> <span class="o">-</span> <span class="n">cours_s2</span><span class="p">)</span>   <span class="c1"># {&#39;Maths&#39;, &#39;Anglais&#39;}         ← différence</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cours_s1</span> <span class="o">^</span> <span class="n">cours_s2</span><span class="p">)</span>   <span class="c1"># différence symétrique</span>
+
+<span class="c1"># Éliminer les doublons d&#39;une liste</span>
+<span class="n">liste_avec_doublons</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+<span class="n">sans_doublons</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">liste_avec_doublons</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sans_doublons</span><span class="p">)</span>   <span class="c1"># [1, 2, 3, 4]</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="quand-utiliser-quelle-structure">
+<h2><span class="section-number">1.8.8. </span>1.3.8 Quand utiliser quelle structure ?<a class="headerlink" href="#quand-utiliser-quelle-structure" title="Lien vers cette rubrique">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Structure</p></th>
+<th class="head"><p>Ordonnée</p></th>
+<th class="head"><p>Modifiable</p></th>
+<th class="head"><p>Doublons</p></th>
+<th class="head"><p>Cas d’usage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>✅</p></td>
+<td><p>Collection d’éléments, notes, étudiants</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tuple</span></code></p></td>
+<td><p>✅</p></td>
+<td><p>❌</p></td>
+<td><p>✅</p></td>
+<td><p>Données fixes, coordonnées, valeurs de retour</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
+<td><p>✅ (Python 3.7+)</p></td>
+<td><p>✅</p></td>
+<td><p>Clés uniques</p></td>
+<td><p>Objet structuré (étudiant, produit…)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set</span></code></p></td>
+<td><p>❌</p></td>
+<td><p>✅</p></td>
+<td><p>❌</p></td>
+<td><p>Unicité, opérations ensemblistes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ✅ liste → collection ordonnée de notes</span>
+<span class="n">notes_semestre</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.5</span><span class="p">,</span> <span class="mf">16.0</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">,</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">11.0</span><span class="p">]</span>
+
+<span class="c1"># ✅ tuple → données fixes (jours de cours)</span>
+<span class="n">jours_cours</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Lundi&quot;</span><span class="p">,</span> <span class="s2">&quot;Mercredi&quot;</span><span class="p">,</span> <span class="s2">&quot;Jeudi&quot;</span><span class="p">,</span> <span class="s2">&quot;Vendredi&quot;</span><span class="p">)</span>
+
+<span class="c1"># ✅ dict → profil structuré d&#39;un étudiant</span>
+<span class="n">etudiant</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;prenom&quot;</span><span class="p">:</span> <span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;note&quot;</span><span class="p">:</span> <span class="mf">16.5</span><span class="p">,</span> <span class="s2">&quot;filiere&quot;</span><span class="p">:</span> <span class="s2">&quot;MIAGE&quot;</span><span class="p">}</span>
+
+<span class="c1"># ✅ set → liste d&#39;étudiants sans doublon</span>
+<span class="n">etudiants_presents</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Amadou&quot;</span><span class="p">,</span> <span class="s2">&quot;Fatou&quot;</span><span class="p">,</span> <span class="s2">&quot;Omar&quot;</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="resume-de-la-lecon">
+<h2><span class="section-number">1.8.9. </span>Résumé de la leçon<a class="headerlink" href="#resume-de-la-lecon" title="Lien vers cette rubrique">¶</a></h2>
+<div class="tip admonition">
+<p class="admonition-title">Ce qu’il faut retenir</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Structure</p></th>
+<th class="head"><p>Syntaxe</p></th>
+<th class="head"><p>Accès</p></th>
+<th class="head"><p>Modification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b,</span> <span class="pre">c]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lst[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">lst[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.append()</span></code>, <code class="docutils literal notranslate"><span class="pre">.remove()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tuple</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tup[0]</span></code></p></td>
+<td><p>Impossible</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{&quot;cle&quot;:</span> <span class="pre">val}</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">d[&quot;cle&quot;]</span></code>, <code class="docutils literal notranslate"><span class="pre">d.get(&quot;cle&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">d[&quot;cle&quot;]</span> <span class="pre">=</span> <span class="pre">val</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{a,</span> <span class="pre">b,</span> <span class="pre">c}</span></code></p></td>
+<td><p>— (pas d’index)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.add()</span></code>, <code class="docutils literal notranslate"><span class="pre">.discard()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Slicing : <code class="docutils literal notranslate"><span class="pre">liste[début:fin:pas]</span></code> — l’index de fin est <strong>exclu</strong></p>
+</div>
+</section>
+<hr class="docutils" />
+<section id="tp-3-annuaire-etudiant-cesag">
+<h2><span class="section-number">1.8.10. </span>TP 3 — Annuaire étudiant CESAG<a class="headerlink" href="#tp-3-annuaire-etudiant-cesag" title="Lien vers cette rubrique">¶</a></h2>
+<div class="warning admonition">
+<p class="admonition-title">Exercice à faire en TD (45 minutes)</p>
+<h3 class="rubric" id="objectif">Objectif</h3>
+<p>Créer un mini-annuaire d’étudiants en utilisant listes et dictionnaires.</p>
+<h3 class="rubric" id="consignes">Consignes</h3>
+<p>Crée <code class="docutils literal notranslate"><span class="pre">annuaire.py</span></code> qui gère une liste de 5 étudiants.</p>
+<p><strong>1. Initialisation (5 pts)</strong>
+Crée une liste <code class="docutils literal notranslate"><span class="pre">promotions</span></code> contenant 5 dictionnaires, chacun avec :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">prenom</span></code>, <code class="docutils literal notranslate"><span class="pre">nom</span></code>, <code class="docutils literal notranslate"><span class="pre">age</span></code>, <code class="docutils literal notranslate"><span class="pre">filiere</span></code> (MIAGE ou TBFA ou MBA)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">notes</span></code> : liste de 4 notes</p></li>
+</ul>
+<p><strong>2. Affichage de l’annuaire (5 pts)</strong>
+Affiche un tableau formaté :</p>
+</div>
+<p>╔══════════════════════════════════════════════════╗
+║         ANNUAIRE L1 MIAGE — CESAG 2025          ║
+╠═══════════════════╦═══════╦══════════╦══════════╣
+║ Étudiant          ║  Âge  ║ Filière  ║ Moyenne  ║
+╠═══════════════════╬═══════╬══════════╬══════════╣
+║ Amadou DIALLO     ║  21   ║  MIAGE   ║  15.50   ║
+…
+╚═══════════════════╩═══════╩══════════╩══════════╝</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+**3. Recherche (5 pts)**
+- Demander un prénom à rechercher
+- Afficher les informations de l&#39;étudiant trouvé ou &quot;Étudiant non trouvé&quot;
+
+**4. Statistiques (5 pts)**
+- Afficher la liste des matières sans doublons (utiliser un `set`)
+- Afficher l&#39;étudiant avec la meilleure moyenne
+- Afficher la moyenne générale de la promotion
+
+### Bonus
+Permettre d&#39;ajouter un nouvel étudiant en fin de programme.
+</pre></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="04-conditions.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title"><span class="section-number">1.9. </span>1.4 Structures conditionnelles</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="02-variables.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title"><span class="section-number">1.4. </span>1.2 Variables et types de données</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, CESAG — Dakar
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">1.8. 1.3 Structures de données</a><ul>
+<li><a class="reference internal" href="#les-listes-list">1.8.1. 1.3.1 Les listes <code class="docutils literal notranslate"><span class="pre">list</span></code></a><ul>
+<li><a class="reference internal" href="#acces-aux-elements-index">1.8.1.1. Accès aux éléments — index</a></li>
+<li><a class="reference internal" href="#verifier-si-un-element-est-dans-la-liste">1.8.1.2. Vérifier si un élément est dans la liste</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#methodes-des-listes">1.8.2. 1.3.2 Méthodes des listes</a></li>
+<li><a class="reference internal" href="#le-slicing-extraire-des-sous-sequences">1.8.3. 1.3.3 Le slicing — extraire des sous-séquences</a></li>
+<li><a class="reference internal" href="#les-tuples-tuple">1.8.4. 1.3.4 Les tuples <code class="docutils literal notranslate"><span class="pre">tuple</span></code></a></li>
+<li><a class="reference internal" href="#les-dictionnaires-dict">1.8.5. 1.3.5 Les dictionnaires <code class="docutils literal notranslate"><span class="pre">dict</span></code></a><ul>
+<li><a class="reference internal" href="#dictionnaires-imbriques">1.8.5.1. Dictionnaires imbriqués</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#methodes-des-dictionnaires">1.8.6. 1.3.6 Méthodes des dictionnaires</a></li>
+<li><a class="reference internal" href="#les-ensembles-set">1.8.7. 1.3.7 Les ensembles <code class="docutils literal notranslate"><span class="pre">set</span></code></a></li>
+<li><a class="reference internal" href="#quand-utiliser-quelle-structure">1.8.8. 1.3.8 Quand utiliser quelle structure ?</a></li>
+<li><a class="reference internal" href="#resume-de-la-lecon">1.8.9. Résumé de la leçon</a></li>
+<li><a class="reference internal" href="#tp-3-annuaire-etudiant-cesag">1.8.10. TP 3 — Annuaire étudiant CESAG</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=e2745ff1"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/translations.js?v=041d0952"></script>
+    </body>
+</html>
