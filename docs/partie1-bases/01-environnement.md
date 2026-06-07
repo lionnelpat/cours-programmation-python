@@ -276,7 +276,7 @@ Créer un programme Python qui se présente et effectue des calculs simples.
 **2. Programme à réaliser**
 
 Ton programme doit afficher :
-```
+
 =================================
    Bienvenue au CESAG — Python
 =================================
@@ -284,7 +284,7 @@ Nom    : [Ton prénom et nom]
 Filière: L1 MIAGE
 Ville  : Dakar, Sénégal
 =================================
-```
+
 
 Puis demander à l'utilisateur :
 - Son prénom (`input()`)
