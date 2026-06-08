@@ -1,4 +1,4 @@
-# 1.5 Boucles et itérations
+# Boucles et itérations
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -12,7 +12,7 @@
 
 ---
 
-## 1.5.1 La boucle `for` — itération sur une séquence
+## La boucle `for` — itération sur une séquence
 
 La boucle `for` parcourt **chaque élément** d'une séquence (liste, chaîne, tuple, dictionnaire…).
 
@@ -67,7 +67,7 @@ for etudiant, moyenne in zip(etudiants, moyennes):
 
 ---
 
-## 1.5.2 La fonction `range()`
+## La fonction `range()`
 
 `range()` génère une séquence de nombres entiers — très utilisée avec `for`.
 
@@ -108,7 +108,7 @@ for i in range(1, 11):
 
 ---
 
-## 1.5.3 La boucle `while`
+## La boucle `while`
 
 La boucle `while` répète un bloc **tant qu'une condition est vraie**. Utilise-la quand tu ne sais pas à l'avance combien d'itérations tu auras besoin.
 
@@ -174,11 +174,11 @@ while True:
 ```
 
 Pour arrêter une boucle infinie : **Ctrl+C** dans le terminal.
-```
+
 
 ---
 
-## 1.5.4 `break` et `continue`
+## `break` et `continue`
 
 ### `break` — sortir immédiatement de la boucle
 
@@ -229,7 +229,7 @@ while True:
 
 ---
 
-## 1.5.5 `else` sur une boucle
+## `else` sur une boucle
 
 En Python, une boucle peut avoir un bloc `else` qui s'exécute **si la boucle s'est terminée normalement** (sans `break`).
 
@@ -247,7 +247,7 @@ else:
 
 ---
 
-## 1.5.6 Boucles imbriquées
+## Boucles imbriquées
 
 ```python
 # Table de multiplication complète
@@ -279,7 +279,7 @@ Résultat du motif :
 
 ---
 
-## 1.5.7 Les compréhensions de liste (list comprehensions)
+## Les compréhensions de liste (list comprehensions)
 
 Une façon élégante et concise de créer des listes.
 
@@ -308,6 +308,8 @@ print(mentions)  # ['Bien', 'Insuffisant', 'Bien', 'Insuffisant', 'Bien']
 
 ```{admonition} Compréhension vs boucle classique
 :class: note
+```
+
 ```python
 # Ces deux codes font la même chose :
 
@@ -321,7 +323,7 @@ carres = [i**2 for i in range(1, 6)]
 ```
 
 Utilise les list comprehensions pour des transformations **simples**. Pour des logiques complexes, la boucle classique reste plus lisible.
-```
+
 
 ---
 
@@ -329,6 +331,7 @@ Utilise les list comprehensions pour des transformations **simples**. Pour des l
 
 ```{admonition} Ce qu'il faut retenir
 :class: tip
+```
 
 ```python
 # for — nombre d'itérations connu ou séquence à parcourir
@@ -354,13 +357,12 @@ zip(liste1, liste2)      # → (val1, val2) en parallèle
 [expr for x in iter]
 [expr for x in iter if condition]
 ```
-```
 
 ---
 
 ## TP 5 — Jeu du plus ou moins
 
-```{admonition} Exercice à faire en TD (45 minutes)
+{admonition} Exercice à faire en TD (45 minutes)
 :class: warning
 
 ### Objectif
@@ -406,4 +408,4 @@ Tentative 3/7 → Votre réponse : 37
 Ajouter un système de score basé sur le nombre de tentatives :
 - 1 tentative = 100 pts, 2 = 90 pts, ..., 7 = 40 pts
 - Afficher un classement des meilleures parties
-```
+

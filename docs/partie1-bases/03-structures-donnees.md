@@ -1,4 +1,4 @@
-# 1.3 Structures de données
+# Structures de données
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -11,7 +11,7 @@
 
 ---
 
-## 1.3.1 Les listes `list`
+## Les listes `list`
 
 Une liste est une **collection ordonnée et modifiable** d'éléments. C'est la structure la plus utilisée en Python.
 
@@ -58,7 +58,7 @@ print("Moussa" not in etudiants) # True
 
 ---
 
-## 1.3.2 Méthodes des listes
+## Méthodes des listes
 
 ```python
 notes = [14.5, 16.0, 12.5]
@@ -107,7 +107,7 @@ notes.clear()             # vide la liste
 
 ---
 
-## 1.3.3 Le slicing — extraire des sous-séquences
+## Le slicing — extraire des sous-séquences
 
 Le slicing permet d'extraire une **portion** d'une liste (ou d'une chaîne).
 
@@ -139,7 +139,7 @@ print(mot[::-1])  # noitammargorP  ← mot à l'envers
 
 ---
 
-## 1.3.4 Les tuples `tuple`
+## Les tuples `tuple`
 
 Un tuple est une **collection ordonnée et immuable** — on ne peut pas le modifier après création.
 
@@ -180,7 +180,7 @@ Utilise un tuple quand les données **ne doivent pas changer** :
 
 ---
 
-## 1.3.5 Les dictionnaires `dict`
+## Les dictionnaires `dict`
 
 Un dictionnaire stocke des données sous forme de **paires clé → valeur**. C'est parfait pour représenter un objet réel.
 
@@ -243,7 +243,7 @@ print(note_info_amadou)  # 18
 
 ---
 
-## 1.3.6 Méthodes des dictionnaires
+## Méthodes des dictionnaires
 
 ```python
 etudiant = {"prenom": "Omar", "age": 22, "filiere": "MIAGE"}
@@ -275,7 +275,7 @@ print(profil_complet)
 
 ---
 
-## 1.3.7 Les ensembles `set`
+## Les ensembles `set`
 
 Un ensemble est une **collection non ordonnée sans doublons**. Parfait pour les opérations ensemblistes (union, intersection…).
 
@@ -310,7 +310,7 @@ print(sans_doublons)   # [1, 2, 3, 4]
 
 ---
 
-## 1.3.8 Quand utiliser quelle structure ?
+## Quand utiliser quelle structure ?
 
 | Structure | Ordonnée | Modifiable | Doublons | Cas d'usage |
 |-----------|----------|------------|----------|-------------|
@@ -356,6 +356,7 @@ Slicing : `liste[début:fin:pas]` — l'index de fin est **exclu**
 
 ```{admonition} Exercice à faire en TD (45 minutes)
 :class: warning
+```
 
 ### Objectif
 Créer un mini-annuaire d'étudiants en utilisant listes et dictionnaires.
@@ -393,4 +394,3 @@ Affiche un tableau formaté :
 
 ### Bonus
 Permettre d'ajouter un nouvel étudiant en fin de programme.
-```

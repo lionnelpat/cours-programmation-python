@@ -296,9 +296,10 @@ print(type(age_saisi))   # <class 'str'> ← toujours une chaîne !
 ```
 
 # ❌ ERREUR : on ne peut pas faire d'arithmétique sur une chaîne
+
+```python
 age = input("Âge : ")
 annee_naissance = 2025 - age   # TypeError: unsupported operand type(s) for -: 'int' and 'str'
-```
 ```
 
 ---
@@ -455,4 +456,3 @@ Mention   : Bien
 
 ### Bonus
 Demander le coefficient de chaque matière et calculer la moyenne pondérée.
-```

@@ -1,4 +1,4 @@
-# 1.4 Structures conditionnelles
+# Structures conditionnelles
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -12,7 +12,7 @@
 
 ---
 
-## 1.4.1 L'instruction `if`
+## L'instruction `if`
 
 Le `if` permet d'exécuter un bloc de code **seulement si une condition est vraie**.
 
@@ -28,6 +28,7 @@ print("Fin du programme")  # Ce code s'exécute toujours
 ```{admonition} L'indentation en Python — OBLIGATOIRE
 :class: warning
 En Python, le bloc **if** est délimité par l'**indentation** (décalage vers la droite), pas par des accolades `{}` comme en Java ou JavaScript.
+```
 
 ```python
 if note >= 10:
@@ -37,11 +38,11 @@ print("Fin")          # ← pas d'indentation → hors du bloc if
 ```
 
 La convention Python est **4 espaces** (VS Code le fait automatiquement avec la touche Tab).
-```
+
 
 ---
 
-## 1.4.2 `if / else`
+## `if / else`
 
 Le `else` définit ce qui se passe quand la condition est **fausse**.
 
@@ -69,7 +70,7 @@ else:
 
 ---
 
-## 1.4.3 `if / elif / else` — conditions multiples
+## `if / elif / else` — conditions multiples
 
 `elif` (contraction de "else if") permet de tester plusieurs conditions dans l'ordre.
 
@@ -130,7 +131,7 @@ print(f"Tarif : {tarif} FCFA")
 
 ---
 
-## 1.4.4 Les opérateurs `in` et `not in`
+## Les opérateurs `in` et `not in`
 
 Ces opérateurs vérifient si un élément est présent (ou non) dans une séquence.
 
@@ -161,7 +162,7 @@ if "age" in etudiant:
 
 ---
 
-## 1.4.5 L'expression conditionnelle ternaire
+## L'expression conditionnelle ternaire
 
 Une façon compacte d'écrire un `if/else` simple sur une seule ligne.
 
@@ -192,7 +193,7 @@ Utilise la forme ternaire uniquement pour des cas **simples** (une seule décisi
 
 ---
 
-## 1.4.6 Combinaison de conditions
+## Combinaison de conditions
 
 ```python
 # Conditions composées avec and, or, not
@@ -237,7 +238,7 @@ admis = (note_cc >= 10) and (note_exam >= 8)
 
 ---
 
-## 1.4.7 Imbrication de conditions
+## Imbrication de conditions
 
 ```python
 # Un if peut contenir d'autres if à l'intérieur
@@ -267,6 +268,7 @@ else:
 ```{admonition} Conseil de style — éviter les imbrications profondes
 :class: tip
 Les imbrications de plus de 2 niveaux rendent le code difficile à lire. Préfère utiliser des `elif` ou décomposer en fonctions.
+```
 
 ```python
 # ❌ Trop imbriqué
@@ -279,13 +281,13 @@ if condition1:
 if condition1 and condition2 and condition3:
     action()
 ```
-```
+
 
 ---
 
 ## Résumé de la leçon
 
-```{admonition} Ce qu'il faut retenir
+{admonition} Ce qu'il faut retenir
 :class: tip
 
 ```python
@@ -309,7 +311,6 @@ not   # inverse la valeur booléenne
 # Ternaire
 valeur = "oui" if condition else "non"
 ```
-```
 
 ---
 
@@ -317,6 +318,7 @@ valeur = "oui" if condition else "non"
 
 ```{admonition} Exercice à faire en TD (45 minutes)
 :class: warning
+```
 
 ### Objectif
 Créer un système complet d'évaluation des étudiants.
@@ -348,4 +350,4 @@ Affiche les filières du CESAG et demande à l'étudiant s'il est dans une fili�
 
 ### Bonus
 Boucle sur plusieurs étudiants et affiche un classement final.
-```
+
