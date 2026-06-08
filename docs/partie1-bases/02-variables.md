@@ -1,4 +1,4 @@
-# 1.2 Variables et types de données
+# Variables et types de données
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -12,7 +12,7 @@
 
 ---
 
-## 1.2.1 Qu'est-ce qu'une variable ?
+## Qu'est-ce qu'une variable ?
 
 Une variable est une **case mémoire nommée** qui stocke une valeur. En Python, créer une variable est simple : il suffit de lui affecter une valeur.
 
@@ -62,7 +62,7 @@ print(score)  # 20
 
 ---
 
-## 1.2.2 Les types de données fondamentaux
+## Les types de données fondamentaux
 
 ### `int` — Entiers
 
@@ -94,11 +94,11 @@ print(round(1/3, 2))  # 0.33  ← arrondir à 2 décimales
 
 ```{admonition} Attention aux flottants !
 :class: warning
+
 ```python
 print(0.1 + 0.2)  # 0.30000000000000004  ← pas 0.3 !
 ```
 C'est une limitation de la représentation binaire des décimaux. Pour les calculs financiers, utilise le module `decimal`.
-```
 
 ### `str` — Chaînes de caractères
 
@@ -166,7 +166,7 @@ note_examen = 16.0
 
 ---
 
-## 1.2.3 Règles de nommage et conventions
+## Règles de nommage et conventions
 
 ### Règles obligatoires
 
@@ -210,7 +210,7 @@ nomEtudiant = "Fatou"      # camelCase → convention JavaScript
 
 ---
 
-## 1.2.4 Les opérateurs arithmétiques
+## Les opérateurs arithmétiques
 
 ```python
 a = 17
@@ -241,7 +241,7 @@ print(f"Note finale : {note_finale}")  # Note finale : 15.2
 
 ---
 
-## 1.2.5 Les opérateurs de comparaison et logiques
+## Les opérateurs de comparaison et logiques
 
 ### Opérateurs de comparaison
 
@@ -278,7 +278,7 @@ print(admis)  # True
 
 ---
 
-## 1.2.6 La fonction `input()` — lire une entrée utilisateur
+## La fonction `input()` — lire une entrée utilisateur
 
 ```python
 # input() AFFICHE un message et ATTEND que l'utilisateur tape quelque chose
@@ -293,7 +293,8 @@ print(type(age_saisi))   # <class 'str'> ← toujours une chaîne !
 
 ```{admonition} Piège classique des débutants
 :class: warning
-```python
+```
+
 # ❌ ERREUR : on ne peut pas faire d'arithmétique sur une chaîne
 age = input("Âge : ")
 annee_naissance = 2025 - age   # TypeError: unsupported operand type(s) for -: 'int' and 'str'
@@ -302,7 +303,7 @@ annee_naissance = 2025 - age   # TypeError: unsupported operand type(s) for -: '
 
 ---
 
-## 1.2.7 Conversions de types
+## Conversions de types
 
 ```python
 # str → int
@@ -335,7 +336,7 @@ except ValueError:
 
 ---
 
-## 1.2.8 Les f-strings — affichage formaté
+## Les f-strings — affichage formaté
 
 Les f-strings (introduites en Python 3.6) sont la façon moderne et lisible de formater du texte.
 
@@ -404,6 +405,7 @@ Gestion                13.5
 
 ```{admonition} Exercice à faire en TD (45 minutes)
 :class: warning
+```
 
 ### Objectif
 Créer un programme Python qui calcule et affiche la moyenne d'un étudiant.

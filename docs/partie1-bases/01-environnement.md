@@ -1,4 +1,4 @@
-# 1.1 Environnement de travail
+# Environnement de travail
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -12,7 +12,7 @@
 
 ---
 
-## 1.1.1 Installer Python 3
+## Installer Python 3
 
 ### Télécharger Python
 
@@ -44,7 +44,7 @@ Si tu vois un message d'erreur, Python n'est pas dans le PATH → reinstalle en 
 
 ---
 
-## 1.1.2 Installer et configurer VS Code
+## Installer et configurer VS Code
 
 ### Télécharger VS Code
 
@@ -93,7 +93,7 @@ Dans VS Code, clique sur l'icône **Extensions** (carré puzzle, `Ctrl+Shift+X`)
 
 ---
 
-## 1.1.3 Le terminal — commandes de base
+## Le terminal — commandes de base
 
 Le terminal (ou invite de commande) est l'outil qui te permet de **parler directement à ton ordinateur** par des commandes texte. En programmation, c'est incontournable.
 
@@ -148,7 +148,7 @@ cd seance1
 
 ---
 
-## 1.1.4 Créer et exécuter un premier script Python
+## Créer et exécuter un premier script Python
 
 ### Étape 1 — Créer le fichier dans VS Code
 
@@ -158,7 +158,7 @@ cd seance1
 
 ### Étape 2 — Écrire le code
 
-```python
+```
 # Mon premier programme Python
 # Fichier : bonjour.py
 
@@ -193,7 +193,7 @@ Le texte entre guillemets `"..."` s'appelle une **chaîne de caractères** (stri
 
 ---
 
-## 1.1.5 L'interpréteur interactif Python (REPL)
+## L'interpréteur interactif Python (REPL)
 
 Le REPL (Read-Eval-Print Loop) permet de taper du Python directement et voir le résultat immédiatement — parfait pour expérimenter.
 
@@ -262,7 +262,7 @@ Pense au REPL comme à une calculatrice, et au script comme à un programme comp
 
 ```{admonition} Exercice à faire en TD (30 minutes)
 :class: warning
-
+```
 ### Objectif
 Créer un programme Python qui se présente et effectue des calculs simples.
 
@@ -277,6 +277,7 @@ Créer un programme Python qui se présente et effectue des calculs simples.
 
 Ton programme doit afficher :
 
+```
 =================================
    Bienvenue au CESAG — Python
 =================================
@@ -284,7 +285,7 @@ Nom    : [Ton prénom et nom]
 Filière: L1 MIAGE
 Ville  : Dakar, Sénégal
 =================================
-
+``` 
 
 Puis demander à l'utilisateur :
 - Son prénom (`input()`)
