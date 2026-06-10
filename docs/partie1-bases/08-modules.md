@@ -1,4 +1,4 @@
-# 1.8 Modules et bibliothèque standard
+# Modules et bibliothèque standard
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -11,7 +11,7 @@
 
 ---
 
-## 1.8.1 Importer un module
+## Importer un module
 
 Un **module** est un fichier Python contenant des fonctions, des classes et des variables réutilisables.
 
@@ -42,7 +42,7 @@ print(sin(pi / 2))   # 1.0
 
 ---
 
-## 1.8.2 Le module `math`
+## Le module `math`
 
 ```python
 import math
@@ -84,7 +84,7 @@ print(math.hypot(a, b))  # 5.0
 
 ---
 
-## 1.8.3 Le module `random`
+## Le module `random`
 
 ```python
 import random
@@ -129,7 +129,7 @@ print(f"Moyenne : {sum(notes_fictives)/len(notes_fictives):.2f}")
 
 ---
 
-## 1.8.4 Le module `os`
+## Le module `os`
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(os.path.splitext("notes.txt"))                 # ('notes', '.txt')
 
 ---
 
-## 1.8.5 Le module `datetime`
+## Le module `datetime`
 
 ```python
 from datetime import datetime, date, timedelta
@@ -221,7 +221,7 @@ print(calculer_age("2004-05-20"))   # âge calculé dynamiquement
 
 ---
 
-## 1.8.6 Le module `json`
+## Le module `json`
 
 JSON (JavaScript Object Notation) est le format standard d'échange de données sur le Web.
 
@@ -265,7 +265,7 @@ print(f"Lu : {donnees_lues['prenom']} {donnees_lues['nom']}")
 
 ---
 
-## 1.8.7 Créer ses propres modules
+## Créer ses propres modules
 
 Tout fichier Python est un module importable !
 
@@ -338,6 +338,7 @@ if __name__ == "__main__":
 
 ```{admonition} Ce qu'il faut retenir
 :class: tip
+```
 
 ```python
 # Importer
@@ -358,7 +359,7 @@ import json      # dumps, loads, dump, load
 
 # if __name__ == "__main__": → code de test isolé
 ```
-```
+
 
 ---
 
@@ -366,6 +367,7 @@ import json      # dumps, loads, dump, load
 
 ```{admonition} Exercice à faire en TD (45 minutes)
 :class: warning
+```
 
 ### Objectif
 Créer un gestionnaire de promotions CESAG avec persistance des données en JSON.
@@ -419,4 +421,4 @@ Crée un menu avec les options :
 
 ### Bonus
 Utiliser `datetime` pour horodater chaque ajout et afficher les étudiants inscrits depuis moins de 30 jours avec un badge "Nouveau".
-```
+
