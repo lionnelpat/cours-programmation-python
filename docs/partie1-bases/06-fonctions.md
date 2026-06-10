@@ -1,4 +1,4 @@
-# 1.6 Fonctions
+# Fonctions
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -13,7 +13,7 @@
 
 ---
 
-## 1.6.1 Définir une fonction avec `def`
+## Définir une fonction avec `def`
 
 Une fonction est un **bloc de code nommé et réutilisable**. Elle évite la répétition et rend le code plus lisible et maintenable.
 
@@ -24,7 +24,6 @@ def saluer():
     print("Bienvenue au CESAG.")
 
 # Appel de la fonction (on peut l'appeler autant de fois qu'on veut)
-saluer()
 saluer()
 ```
 
@@ -37,7 +36,7 @@ Sans fonctions, si tu veux calculer une moyenne 10 fois dans ton programme, tu c
 
 ---
 
-## 1.6.2 Paramètres et arguments
+## Paramètres et arguments
 
 Les **paramètres** sont des variables locales à la fonction, définies dans sa signature.
 Les **arguments** sont les valeurs passées lors de l'appel.
@@ -71,7 +70,7 @@ afficher_etudiant(nom="Diallo", filiere="MIAGE", prenom="Amadou")
 
 ---
 
-## 1.6.3 La valeur de retour `return`
+## La valeur de retour `return`
 
 `return` permet à une fonction de **renvoyer un résultat** utilisable dans le programme.
 
@@ -136,7 +135,7 @@ print(diviser(10, 0))   # affiche erreur, retourne None
 
 ---
 
-## 1.6.4 Paramètres par défaut
+## Paramètres par défaut
 
 ```python
 def afficher_bulletin(prenom, nom, note, filiere="MIAGE", annee=2025):
@@ -155,7 +154,6 @@ afficher_bulletin("Fatou", "Sow", 17.0, filiere="MBA", annee=2026)
 :class: warning
 Les paramètres avec valeur par défaut doivent toujours venir **après** les paramètres obligatoires.
 
-```python
 # ✅ Correct
 def f(a, b, c=10, d=20):
     pass
@@ -163,7 +161,7 @@ def f(a, b, c=10, d=20):
 # ❌ Erreur de syntaxe
 def f(a, b=10, c):   # SyntaxError !
     pass
-```
+
 ```
 
 ### `*args` — nombre variable d'arguments positionnels
@@ -202,7 +200,7 @@ creer_profil(prenom="Fatou", nom="Diallo", age=20, filiere="MIAGE")
 
 ---
 
-## 1.6.5 Portée des variables : locale vs globale
+## Portée des variables : locale vs globale
 
 ```python
 # Variable globale — définie en dehors de toute fonction
@@ -229,7 +227,7 @@ def incrementer():
 incrementer()
 incrementer()
 print(compteur)   # 2
-```
+
 
 ```{admonition} Bonne pratique
 :class: tip
@@ -249,11 +247,11 @@ def incrementer(compteur):
 compteur = 0
 compteur = incrementer(compteur)
 ```
-```
+
 
 ---
 
-## 1.6.6 Les docstrings — documenter ses fonctions
+## Les docstrings — documenter ses fonctions
 
 Un **docstring** est une chaîne de documentation placée juste après `def`.
 
@@ -300,7 +298,7 @@ print(calculer_mention.__doc__)
 
 ---
 
-## 1.6.7 Fonctions récursives
+## Fonctions récursives
 
 Une fonction récursive s'**appelle elle-même**. Elle doit toujours avoir un **cas de base** pour éviter la récursion infinie.
 
@@ -331,7 +329,7 @@ def factorielle_verbose(n, profondeur=0):
     return resultat
 
 factorielle_verbose(4)
-```
+
 
 ```{admonition} Récursion vs itération
 :class: note
@@ -340,7 +338,7 @@ La récursion est élégante mais plus lente et limitée en profondeur (Python l
 
 ---
 
-## 1.6.8 Fonctions lambda
+## Fonctions lambda
 
 Les fonctions lambda sont des **fonctions anonymes** sur une seule ligne.
 
@@ -406,13 +404,12 @@ def f():
     variable_locale = 20      # accessible seulement dans f()
     global variable_globale   # pour modifier la variable globale
 ```
-```
 
 ---
 
 ## TP 6 — Bibliothèque de fonctions pour CESAG
 
-```{admonition} Exercice à faire en TD (45 minutes)
+{admonition} Exercice à faire en TD (45 minutes)
 :class: warning
 
 ### Objectif
@@ -423,6 +420,7 @@ Créer un module de fonctions réutilisables pour la gestion académique du CESA
 Crée `fonctions_cesag.py` qui définit et utilise les fonctions suivantes :
 
 **1. Fonctions de calcul (8 pts)**
+
 ```python
 def calculer_moyenne_ponderee(notes, coefficients):
     """Calcule la moyenne pondérée. notes et coefficients sont des listes."""
@@ -467,4 +465,3 @@ def afficher_bulletin(prenom, nom, notes_dict):
 
 ### Bonus
 Ajouter une fonction `generer_rapport(etudiants)` qui écrit les résultats dans un fichier texte `rapport.txt`.
-```

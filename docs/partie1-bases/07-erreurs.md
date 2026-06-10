@@ -1,4 +1,4 @@
-# 1.7 Gestion des erreurs
+# Gestion des erreurs
 
 ```{admonition} Objectifs de cette leçon
 :class: tip
@@ -12,11 +12,11 @@
 
 ---
 
-## 1.7.1 Les types d'erreurs Python
+## Les types d'erreurs Python
 
 Il existe trois grandes catégories d'erreurs en programmation :
 
-### 1. Erreurs de syntaxe (`SyntaxError`)
+### Erreurs de syntaxe (`SyntaxError`)
 
 Détectées **avant** l'exécution — Python ne peut pas comprendre ton code.
 
@@ -33,7 +33,7 @@ Détectées **avant** l'exécution — Python ne peut pas comprendre ton code.
 VS Code souligne l'erreur en rouge. La ligne d'erreur affichée dans le terminal est souvent **la ligne suivante** de l'erreur réelle — remonte d'une ligne pour trouver le vrai problème.
 ```
 
-### 2. Erreurs d'exécution (`RuntimeError` / Exceptions)
+### Erreurs d'exécution (`RuntimeError` / Exceptions)
 
 Détectées **pendant** l'exécution — Python commence, puis rencontre un problème.
 
@@ -62,7 +62,7 @@ print(d["age"])
 open("fichier_qui_nexiste_pas.txt")
 ```
 
-### 3. Erreurs logiques
+### Erreurs logiques
 
 Le code s'exécute sans erreur, mais le **résultat est faux**. C'est le plus difficile à détecter !
 
@@ -75,7 +75,7 @@ moyenne = sum(notes)   # 48, pas 16.0
 
 ---
 
-## 1.7.2 Le bloc `try / except`
+## Le bloc `try / except`
 
 `try/except` permet d'**intercepter** une exception et de gérer l'erreur proprement, sans que le programme ne plante.
 
@@ -127,7 +127,7 @@ print(f"Note saisie : {note}/20")
 
 ---
 
-## 1.7.3 Capturer plusieurs types d'exceptions
+## Capturer plusieurs types d'exceptions
 
 ```python
 def diviser_entiers(a, b):
@@ -181,7 +181,7 @@ Exception
 
 ---
 
-## 1.7.4 Le bloc `finally`
+## Le bloc `finally`
 
 Le bloc `finally` s'exécute **toujours**, qu'une exception ait été levée ou non. Parfait pour le nettoyage des ressources.
 
@@ -224,7 +224,7 @@ finally:
 
 ---
 
-## 1.7.5 Lever une exception avec `raise`
+## Lever une exception avec `raise`
 
 `raise` te permet de déclencher une exception manuellement — utile pour valider des données.
 
@@ -260,7 +260,7 @@ def traiter_note(note):
 
 ---
 
-## 1.7.6 Créer ses propres exceptions
+## Créer ses propres exceptions
 
 ```python
 # Définir des exceptions personnalisées (voir leçon POO pour les détails)
@@ -313,7 +313,7 @@ except ErreurCESAG as e:   # capture toutes les erreurs CESAG
 
 ## Résumé de la leçon
 
-```{admonition} Ce qu'il faut retenir
+{admonition} Ce qu'il faut retenir
 :class: tip
 
 ```python
@@ -341,13 +341,13 @@ raise   # re-lève l'exception courante (dans un except)
 # KeyError         : clé dict absente   ex: d["inexistant"]
 # FileNotFoundError: fichier manquant   ex: open("x.txt")
 ```
-```
+
 
 ---
 
 ## TP 7 — Saisie sécurisée et validation
 
-```{admonition} Exercice à faire en TD (45 minutes)
+{admonition} Exercice à faire en TD (45 minutes)
 :class: warning
 
 ### Objectif
@@ -397,4 +397,3 @@ Crée un programme qui :
 
 ### Bonus
 Créer une exception personnalisée `NoteInvalideError` avec un message détaillé.
-```
